@@ -2533,28 +2533,28 @@ const DEFAULT_CONFIG = {
     intro: '불안은 일상생활 속에서 겪게 되는 여러 가지 사건이나 활동에 대해 지나친 걱정으로 발생합니다. 불안이 지속되면 늘 과민하고 긴장된 상태에 있게 되며 짜증이나 화가 자주 나고 쉽게 피로감을 느낄 수 있습니다.',
     instruction: '지난 2주 동안 다음과 같은 문제들로 얼마나 자주 방해를 받았는지 선택해 주세요.',
     items: mkItems([
-        '초조하거나 불안하거나 조마조마하게 느낀다',
-        '걱정하는 것을 멈추거나 조절할 수가 없다',
-        '여러 가지 것들에 대해 걱정을 너무 많이 한다',
-        '편하게 있기가 어렵다',
-        '너무 안절부절못해서 가만히 있기가 힘들다',
-        '쉽게 짜증이 나거나 쉽게 성을 내게 된다',
-        '마치 끔찍한 일이 생길 것처럼 두렵게 느껴진다'
-      ], OPT_GAD, null),
-      levels: [
-        { min: 0, level: '양호', desc: '불안 수준이 낮고 안정적인 상태입니다. 현재의 마음 상태를 잘 유지하시길 바랍니다.' },
-        { min: 5, level: '주의', desc: DESC_GAD_BAD },
-        { min: 10, level: '위험', desc: DESC_GAD_BAD }
-      ],
-      rules: [], default: { label: '', level: '양호', desc: '' }
+    '초조하거나 불안하거나 조마조마하게 느낀다',
+    '걱정하는 것을 멈추거나 조절할 수가 없다',
+    '여러 가지 것들에 대해 걱정을 너무 많이 한다',
+    '편하게 있기가 어렵다',
+    '너무 안절부절못해서 가만히 있기가 힘들다',
+    '쉽게 짜증이 나거나 쉽게 성을 내게 된다',
+    '마치 끔찍한 일이 생길 것처럼 두렵게 느껴진다'
+    ], OPT_GAD, null),
+    levels: [
+    { min: 0, level: '양호', desc: '불안 수준이 낮고 안정적인 상태입니다. 현재의 마음 상태를 잘 유지하시길 바랍니다.' },
+    { min: 5, level: '주의', desc: DESC_GAD_BAD },
+    { min: 10, level: '위험', desc: DESC_GAD_BAD }
+    ],
+    rules: [], default: { label: '', level: '양호', desc: '' }
     }
   ],
   alertDesc: '최근 \'죽고 싶다\'는 생각이 들 만큼 마음이 많이 힘들었던 것 같습니다. 이런 마음은 혼자 견디기보다 꼭 누군가와 나누어야 합니다. 자살예방상담전화 109(24시간)나 가까운 정신건강복지센터에 꼭 이야기해 주세요. 해당 검사기관으로 연락하시면 무료로 심층상담을 받으실 수 있습니다.',
   totalRules: [
     { match: 'any', conds: [{ scale: 'p4', levels: ['위험'] }], label: '고위험', level: '위험',
-      desc: '스트레스 및 마음건강상 어려움을 겪을 우려가 높습니다. 현재의 스트레스 및 마음건강 악화로 인해 일상생활 및 사회[학교]활동에 지장을 겪을 수 있습니다. 현재의 원상에 어려움을 겪고 계시다면, 보다 자세한 파악을 권유드리며 해당 검사기관으로 문의하시면 무료로 심층상담 및 검사를 받아보실 수 있습니다. 앞으로도 정신건강에 대한 많은 관심 바랍니다.' },
+    desc: '스트레스 및 마음건강상 어려움을 겪을 우려가 높습니다. 현재의 스트레스 및 마음건강 악화로 인해 일상생활 및 사회[학교]활동에 지장을 겪을 수 있습니다. 현재의 원상에 어려움을 겪고 계시다면, 보다 자세한 파악을 권유드리며 해당 검사기관으로 문의하시면 무료로 심층상담 및 검사를 받아보실 수 있습니다. 앞으로도 정신건강에 대한 많은 관심 바랍니다.' },
     { match: 'any', conds: [{ scale: '*', levels: ['주의', '위험'] }], label: '주의', level: '주의',
-      desc: '스트레스 및 마음건강상 어려움이 발생할 우려가 있습니다. 마음건강에 대한 세심한 관심과 주의가 필요하며, 현재의 스트레스 및 증상이 일정기간 동안 완화되지 않거나 심해질 경우 심층검사를 받아보시길 권유드립니다. 스트레스 및 마음건강검사 결과에 대한 자세한 설명 및 누락된 검사에 대한 재검사를 원하실 경우 해당 검사기관으로 연락주시면 자세하게 무료로 상담 받을 수 있습니다. 앞으로도 정신건강에 대한 많은 관심 바랍니다.' }
+    desc: '스트레스 및 마음건강상 어려움이 발생할 우려가 있습니다. 마음건강에 대한 세심한 관심과 주의가 필요하며, 현재의 스트레스 및 증상이 일정기간 동안 완화되지 않거나 심해질 경우 심층검사를 받아보시길 권유드립니다. 스트레스 및 마음건강검사 결과에 대한 자세한 설명 및 누락된 검사에 대한 재검사를 원하실 경우 해당 검사기관으로 연락주시면 자세하게 무료로 상담 받을 수 있습니다. 앞으로도 정신건강에 대한 많은 관심 바랍니다.' }
   ],
   totalDefault: { label: '양호', level: '양호', desc: '전반적인 정신건강 상태가 양호합니다. 현재의 건강한 생활습관을 계속 유지해 주세요.' },
   regions: [
@@ -2684,7 +2684,9 @@ function evalScale(scale, ans) {
     const lvs = [...scale.levels].sort((x, y) => Number(x.min) - Number(y.min));
     const lv = lvs.filter(l => score >= Number(l.min)).pop() || { level: '양호', desc: '' };
     const grades = lvs.some(l => l.grade) ? lvs.map(l => [l.grade || l.level, l.level]) : null;
-    return { score, label: String(score), level: lv.level, desc: lv.desc, grade: grades ? (lv.grade || lv.level) : '', grades, alert, missing };
+    const gr = grades ? (lv.grade || lv.level) : '';
+    const desc = alert.length && lv.level !== '위험' ? `총점은 ${gr || lv.level} 범위이지만, '죽고 싶다는 생각' 문항에 응답하여 총결과는 고위험으로 안내됩니다.` : lv.desc;
+    return { score, label: String(score), level: lv.level, desc, grade: gr, grades, alert, missing };
   }
   for (const r of scale.rules) {
     const tests = (r.conds || []).map(c => eff[c.item] >= 0 && (c.answers || []).includes(eff[c.item]));
@@ -2700,8 +2702,8 @@ function evalTotal(cfg, resById) {
   if (vals.some(x => x.alert && x.alert.length)) { const h = cfg.totalRules.find(r => r.level === '위험'); return { label: h ? h.label : '고위험', level: '위험', desc: cfg.alertDesc || (h ? h.desc : '') }; }
   for (const r of cfg.totalRules) {
     const tests = (r.conds || []).map(c => {
-      if (c.scale === '*') return vals.some(x => (c.levels || []).includes(x.level));
-      const x = resById[c.scale]; return !!x && (c.levels || []).includes(x.level);
+    if (c.scale === '*') return vals.some(x => (c.levels || []).includes(x.level));
+    const x = resById[c.scale]; return !!x && (c.levels || []).includes(x.level);
     });
     const ok = r.match === 'all' ? (tests.length > 0 && tests.every(Boolean)) : tests.some(Boolean);
     if (ok) return { label: r.label, level: r.level, desc: r.desc };
@@ -2727,8 +2729,8 @@ function buildSnapshot(cfg, person, answersById, dateStr) {
     if (!r) return;
     const eff = effectiveAnswers(s, answersById[s.id]);
     scales.push({ id: s.id, name: s.name, shortName: s.shortName, intro: s.intro, method: s.method,
-      score: r.score, label: r.label, level: r.level, desc: r.desc, missing: r.missing, grade: r.grade || '', grades: r.grades || null, alert: r.alert || [],
-      answers: eff.map((k, i) => k >= 0 ? s.items[i].options[k].label : (k === -2 ? '(해당없음)' : '')) });
+    score: r.score, label: r.label, level: r.level, desc: r.desc, missing: r.missing, grade: r.grade || '', grades: r.grades || null, alert: r.alert || [],
+    answers: eff.map((k, i) => k >= 0 ? s.items[i].options[k].label : (k === -2 ? '(해당없음)' : '')) });
   });
   const total = evalTotal(cfg, resById);
   const reg = findRegion(cfg, person.region);
@@ -2761,9 +2763,9 @@ function renderReport(sn) {
   const p = sn.person || {};
   const cards = sn.scales.map(s => `
     <div class="result-card">
-      <div class="result-title">${esc(s.name)}</div>
+    <div class="result-title">${esc(s.name)}</div>
       ${s.intro ? `<div class="desc-text">${esc(s.intro)}</div>` : ''}
-      <div class="score-box">※ 당신의 ${esc(s.shortName || s.name)} ${s.method === 'sum'
+    <div class="score-box">※ 당신의 ${esc(s.shortName || s.name)} ${s.method === 'sum'
         ? `수치는 <span style="color:#2980b9">${esc(s.score)}</span>${s.grade ? `점으로 <b>${esc(s.grade)}</b> 수준` : ''} 입니다.`
         : `평가는 <span style="color:#c0392b">${esc(s.label)}</span> 입니다.`}</div>
       <div class="level-bar">${(s.grades || LEVELS.map(l => [l, l])).map(([g, l]) => `<div class="level-item ${(s.grades ? s.grade === g : s.level === l) ? 'active-' + l : ''}">${esc(g)}</div>`).join('')}</div>
@@ -2772,8 +2774,8 @@ function renderReport(sn) {
     </div>`).join('');
   const total = sn.total ? `
     <div class="total-card total-${esc(sn.total.level)}">
-      <h3>총 결과: ${esc(sn.total.label)}</h3>
-      <div style="font-size:14px;line-height:1.5">${esc(sn.total.desc)}</div>
+    <h3>총 결과: ${esc(sn.total.label)}</h3>
+    <div style="font-size:14px;line-height:1.5">${esc(sn.total.desc)}</div>
     </div>` : '';
   let contact = '';
   if (sn.contact && sn.contact.message) contact = `<div class="contact-line"><span>${esc(sn.contact.phone)}</span></div>`;
@@ -2787,16 +2789,16 @@ function renderReport(sn) {
     <h2>📋 정신건강 자가검진 결과 리포트</h2>
     <div class="r-date">검사일 ${esc(String(sn.date).slice(0, 10))}${sn.event ? ' · ' + esc(sn.event.name) : ''}${sn.orgName ? ' · ' + esc(sn.orgName) : ''}</div>
     <div class="user-info">
-      <div><strong>이름:</strong> ${esc(p.name || '-')}</div>
-      <div><strong>성별:</strong> ${esc(p.gender || '-')}</div>
-      <div><strong>연령:</strong> ${esc(p.age || '-')}</div>
+    <div><strong>이름:</strong> ${esc(p.name || '-')}</div>
+    <div><strong>성별:</strong> ${esc(p.gender || '-')}</div>
+    <div><strong>연령:</strong> ${esc(p.age || '-')}</div>
     </div>
     ${cards}
     ${total}
     <div class="contact-card">
-      <div class="contact-title">📞 도움을 받을 수 있는 곳</div>
-      ${contact}
-      <div class="contact-line"><span>정신건강 위기상담전화 (24시간)</span><span>${esc(sn.hotline)}</span></div>
+    <div class="contact-title">📞 도움을 받을 수 있는 곳</div>
+    ${contact}
+    <div class="contact-line"><span>정신건강 위기상담전화 (24시간)</span><span>${esc(sn.hotline)}</span></div>
     </div>
     <div class="footer">${esc(sn.footer)}</div>
     ${mhLogo()}
@@ -2851,7 +2853,7 @@ function setPubBase(ver, cfg) { lsSave(LS_PUBBASE, ver); lsSave(LS_PUBBASE_CFG, 
 if (!PUBLIC && !GUNGU) setTimeout(() => { try {
   const api = config.api; if (!api) return;
   const note = (t, k) => { let b = document.getElementById('ap-note'); if (!b) { b = document.createElement('div'); b.id = 'ap-note'; b.title = '누르면 닫힘';
-      b.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:9999;max-width:440px;padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.5;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer'; b.onclick = () => b.remove(); document.body.appendChild(b); }
+    b.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:9999;max-width:440px;padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.5;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer'; b.onclick = () => b.remove(); document.body.appendChild(b); }
     b.style.background = k ? '#fdecea' : '#e8f5e9'; b.style.color = k ? '#a12622' : '#1b5e20'; b.textContent = t; setTimeout(() => b.remove(), k ? 15000 : 7000); };
   const ver = lsLoad(LS_PUBBASE), base = lsLoad(LS_PUBBASE_CFG);
   fetch(api + '?action=config', { cache: 'no-store' }).then(r => r.json()).then(r => {
@@ -2898,7 +2900,7 @@ function mergeCfg(base, mine, theirs) {
     const ids = new Set([...Object.keys(B), ...Object.keys(M), ...Object.keys(T)]);
     ids.forEach(id => {
       const label = `${nm} ‘${(M[id] || T[id] || B[id]).name || id}’`;
-      pick(label, B[id], M[id], T[id], v => { if (v === undefined) delete cur[id]; else cur[id] = clone(v); });
+    pick(label, B[id], M[id], T[id], v => { if (v === undefined) delete cur[id]; else cur[id] = clone(v); });
     });
 
     const ord = arr => (arr || []).map(x => x.id);
@@ -3002,52 +3004,52 @@ function renderTest() {
     ${!PUBLIC && openEvents.length ? `<div class="card"><h3>행사</h3><select id="t-event" style="width:100%"><option value="">(행사 없음 · 기본 검사)</option>${openEvents.map(e => `<option value="${esc(e.id)}" ${test.eventId === e.id ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}</select>
       <p class="hint" style="margin:6px 0 0">행사를 고르면 그 행사에 정해 둔 척도·연령대로 검사하고, 기록에 행사 이름이 남습니다.</p></div>` : ''}
     <div class="card">
-      <h3>기본 정보</h3>
-      <div class="row">
-        <label class="f">이름 <span class="req">*</span> <input type="text" data-p="name" value="${esc(p.name)}" placeholder="실명을 입력해 주세요" autocomplete="name"></label>
-        <label class="f">${ev && ev.guardian ? '보호자 휴대폰 번호' : '휴대폰 번호'} <span class="req">*</span> <input type="tel" inputmode="numeric" data-p="phone" value="${esc(p.phone)}" placeholder="010-0000-0000" autocomplete="tel"></label>
-        <label class="f">성별 ${sel('gender', config.genders)}</label>
-        <label class="f">연령대 ${sel('age', eventAges(ev))}</label>
+    <h3>기본 정보</h3>
+    <div class="row">
+    <label class="f">이름 <span class="req">*</span> <input type="text" data-p="name" value="${esc(p.name)}" placeholder="실명을 입력해 주세요" autocomplete="name"></label>
+    <label class="f">${ev && ev.guardian ? '보호자 휴대폰 번호' : '휴대폰 번호'} <span class="req">*</span> <input type="tel" inputmode="numeric" data-p="phone" value="${esc(p.phone)}" placeholder="010-0000-0000" autocomplete="tel"></label>
+    <label class="f">성별 ${sel('gender', config.genders)}</label>
+    <label class="f">연령대 ${sel('age', eventAges(ev))}</label>
         <label class="f">거주지 <select data-p="region"><option value="">선택</option>${config.regions.map(r => `<option ${p.region === r.display ? 'selected' : ''}>${esc(r.display)}</option>`).join('')}<option value="__etc" ${p.region === '__etc' ? 'selected' : ''}>기타 (직접 입력)</option></select></label>
         ${p.region === '__etc' ? `<label class="f">거주지 직접 입력 <input type="text" data-p="regionEtc" value="${esc(p.regionEtc)}"></label>` : ''}
-      </div>
+    </div>
     </div>
     ${PUBLIC ? `<div class="card"><h3>개인정보 수집·이용 동의</h3><div class="consent">${esc(eventConsent(ev))}</div>
-      <label class="chk" style="font-weight:700"><input type="checkbox" id="t-consent" ${test.consent ? 'checked' : ''} style="width:22px;height:22px"> 위 내용에 동의합니다</label>
+    <label class="chk" style="font-weight:700"><input type="checkbox" id="t-consent" ${test.consent ? 'checked' : ''} style="width:22px;height:22px"> 위 내용에 동의합니다</label>
       ${ev && ev.guardian ? `<label class="chk" style="font-weight:700;margin-top:10px;align-items:flex-start"><input type="checkbox" id="t-guardian" ${test.guardian ? 'checked' : ''} style="width:22px;height:22px;flex:none"> 만 14세 미만인 경우, 보호자(법정대리인)가 위 내용을 확인하고 동의합니다</label>` : ''}</div>` : ''}
     ${!PUBLIC ? `<div class="card" style="padding:12px 20px"><label class="chk"><input type="checkbox" id="t-consent" ${test.consent ? 'checked' : ''}> 개인정보 수집·이용 동의를 받았습니다 <span class="hint">(구글시트로 보낼 기록에 함께 표시됩니다)</span></label></div>` : ''}
     <div class="card scale-pick" ${PUBLIC ? 'hidden' : ''}>
-      <h3>실시할 검사</h3>
+    <h3>실시할 검사</h3>
       ${enabled.length ? enabled.map(s => `<label><input type="checkbox" data-pick="${esc(s.id)}" ${test.selected.includes(s.id) ? 'checked' : ''}> <b>${esc(s.name)}</b> <span class="hint">${s.items.length}문항</span></label>`).join('')
-        : '<div class="msg info">사용 중인 척도가 없습니다. ‘척도·행사 설정 관리’에서 척도를 켜 주세요.</div>'}
+    : '<div class="msg info">사용 중인 척도가 없습니다. ‘척도·행사 설정 관리’에서 척도를 켜 주세요.</div>'}
     </div>
     ${test.msg ? `<div class="msg err">${esc(test.msg)}</div>` : ''}
     <div class="bar"><span class="spacer"></span><button class="btn pri lg" id="t-start">검사 시작</button></div>
     ${PUBLIC ? mhLogo() : ''}`;
     el.querySelectorAll('[data-p]').forEach(i => i.addEventListener('input', () => { test.person[i.dataset.p] = i.value; if (i.dataset.p === 'region') renderTest(); }));
     el.querySelectorAll('[data-pick]').forEach(i => i.addEventListener('change', () => {
-      const id = i.dataset.pick; test.selected = test.selected.filter(x => x !== id); if (i.checked) test.selected.push(id);
+    const id = i.dataset.pick; test.selected = test.selected.filter(x => x !== id); if (i.checked) test.selected.push(id);
     }));
     if ($('#t-consent')) $('#t-consent').onchange = e => { test.consent = e.target.checked; };
     if ($('#t-guardian')) $('#t-guardian').onchange = e => { test.guardian = e.target.checked; };
     if ($('#t-event')) $('#t-event').onchange = e => { test.eventId = e.target.value; test.selected = eventScales(curEvent()).map(s => s.id); if (!eventAges(curEvent()).includes(test.person.age)) test.person.age = ''; renderTest(); };
     $('#t-start').onclick = () => {
-      { // 이름·휴대폰 번호는 참여자 화면·센터 기기 모두 필수
-        const p = test.person, bad = m => { test.msg = m; renderTest(); };
-        if (!validName(p.name)) return bad('이름을 정확히 입력해 주세요. (실명, 2글자 이상)');
-        if (!validPhone(p.phone)) return bad((ev && ev.guardian ? '보호자 ' : '') + '휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)');
-      }
-      if (PUBLIC) {
-        const p = test.person, bad = m => { test.msg = m; renderTest(); };
-        if (!p.gender || !p.age || !p.region || (p.region === '__etc' && !p.regionEtc.trim())) return bad('성별, 연령대, 거주지를 선택해 주세요.');
-        if (!test.consent) return bad('개인정보 수집·이용에 동의해 주세요.');
-        if (ev && ev.guardian && !test.guardian) return bad('보호자(법정대리인) 동의를 확인해 주세요.');
-        test.selected = enabled.map(s => s.id);
-      }
-      const sel = enabled.filter(s => test.selected.includes(s.id));
-      if (!sel.length) { test.msg = '실시할 검사를 하나 이상 선택해 주세요.'; renderTest(); return; }
-      test.msg = ''; test.stage = 'q'; test.answers = {}; sel.forEach(s => test.answers[s.id] = s.items.map(() => -1));
-      renderTest(); window.scrollTo(0, 0);
+    { // 이름·휴대폰 번호는 참여자 화면·센터 기기 모두 필수
+    const p = test.person, bad = m => { test.msg = m; renderTest(); };
+    if (!validName(p.name)) return bad('이름을 정확히 입력해 주세요. (실명, 2글자 이상)');
+    if (!validPhone(p.phone)) return bad((ev && ev.guardian ? '보호자 ' : '') + '휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)');
+    }
+    if (PUBLIC) {
+    const p = test.person, bad = m => { test.msg = m; renderTest(); };
+    if (!p.gender || !p.age || !p.region || (p.region === '__etc' && !p.regionEtc.trim())) return bad('성별, 연령대, 거주지를 선택해 주세요.');
+    if (!test.consent) return bad('개인정보 수집·이용에 동의해 주세요.');
+    if (ev && ev.guardian && !test.guardian) return bad('보호자(법정대리인) 동의를 확인해 주세요.');
+    test.selected = enabled.map(s => s.id);
+    }
+    const sel = enabled.filter(s => test.selected.includes(s.id));
+    if (!sel.length) { test.msg = '실시할 검사를 하나 이상 선택해 주세요.'; renderTest(); return; }
+    test.msg = ''; test.stage = 'q'; test.answers = {}; sel.forEach(s => test.answers[s.id] = s.items.map(() => -1));
+    renderTest(); window.scrollTo(0, 0);
     };
     return;
   }
@@ -3056,12 +3058,12 @@ function renderTest() {
   el.innerHTML = `
     <div class="card"><b>${esc(test.person.name || '응답자')}</b> 님 검사 중 <span class="hint">· 해당하는 답을 눌러 주세요</span></div>
     ${scales.map(s => `
-      <div class="card q-scale" data-scale="${esc(s.id)}">
-        <h3>${esc(s.name)}</h3>
+    <div class="card q-scale" data-scale="${esc(s.id)}">
+    <h3>${esc(s.name)}</h3>
         ${s.instruction ? `<div class="hint" style="margin-bottom:8px">${esc(s.instruction)}</div>` : ''}
         ${s.items.map((it, i) => `
-          <div class="q-item" data-i="${i}">
-            <div class="q-text">${i + 1}. ${esc(it.text)}</div>
+    <div class="q-item" data-i="${i}">
+    <div class="q-text">${i + 1}. ${esc(it.text)}</div>
             <div class="q-opts">${it.options.map((o, k) => `<label class="${test.answers[s.id][i] === k ? 'sel' : ''}"><input type="radio" name="q_${esc(s.id)}_${i}" value="${k}">${esc(o.label)}</label>`).join('')}</div>
           </div>`).join('')}
       </div>`).join('')}
@@ -3155,9 +3157,9 @@ function renderBatch() {
   if (!batch) {
     el.innerHTML = `
     <div class="card">
-      <h3>구글시트 응답 파일 불러오기</h3>
-      <p class="hint">구글시트에서 <b>파일 → 다운로드 → Microsoft Excel(.xlsx)</b> 또는 CSV로 내려받은 파일을 넣으세요. 모든 응답자의 점수·판정·총결과를 한 번에 계산하고, 결과지를 일괄 인쇄(PDF 저장)할 수 있습니다. 파일은 이 PC 안에서만 처리되며 어디로도 전송되지 않습니다.</p>
-      <div class="drop" id="drop">파일을 여기로 끌어다 놓거나 <label class="btn pri" style="display:inline-block;margin-left:6px">파일 선택<input type="file" id="b-file" accept=".xlsx,.xls,.csv" hidden></label></div>
+    <h3>구글시트 응답 파일 불러오기</h3>
+    <p class="hint">구글시트에서 <b>파일 → 다운로드 → Microsoft Excel(.xlsx)</b> 또는 CSV로 내려받은 파일을 넣으세요. 모든 응답자의 점수·판정·총결과를 한 번에 계산하고, 결과지를 일괄 인쇄(PDF 저장)할 수 있습니다. 파일은 이 PC 안에서만 처리되며 어디로도 전송되지 않습니다.</p>
+    <div class="drop" id="drop">파일을 여기로 끌어다 놓거나 <label class="btn pri" style="display:inline-block;margin-left:6px">파일 선택<input type="file" id="b-file" accept=".xlsx,.xls,.csv" hidden></label></div>
     </div>`;
     const drop = $('#drop');
     drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
@@ -3174,9 +3176,9 @@ function renderBatch() {
   <div class="card">
     <div class="bar"><b>📄 ${esc(b.fileName)}</b>
       ${b.wb.SheetNames.length > 1 ? `<select id="b-sheet">${b.wb.SheetNames.map(n => `<option ${n === b.sheet ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>` : ''}
-      <label class="chk"><input type="checkbox" id="b-hdr" ${b.hasHeader ? 'checked' : ''}> 첫 행은 제목</label>
-      <span class="hint">응답 ${dataCount}행</span><span class="spacer"></span>
-      <button class="btn" id="b-reset">다른 파일</button></div>
+    <label class="chk"><input type="checkbox" id="b-hdr" ${b.hasHeader ? 'checked' : ''}> 첫 행은 제목</label>
+    <span class="hint">응답 ${dataCount}행</span><span class="spacer"></span>
+    <button class="btn" id="b-reset">다른 파일</button></div>
   </div>
   <div class="card">
     <h3>열 위치 확인</h3>
@@ -3184,14 +3186,14 @@ function renderBatch() {
     <table class="t"><tr><th style="width:150px">항목</th><th style="width:170px">열</th><th>파일의 열 제목</th></tr>
       ${[['name', '이름'], ['gender', '성별'], ['age', '연령대'], ['region', '거주지']].map(([k, lbl]) => `
         <tr><td>${lbl}</td><td><input type="text" class="md" data-info="${k}" value="${esc(m.info[k] || '')}"></td><td class="hint">${m.info[k] ? esc(hName(m.info[k])) : '(사용 안 함)'}</td></tr>`).join('')}
-      ${config.scales.map(s => {
-        const cols = parseCols(m.scales[s.id]);
-        const okCount = cols.length === s.items.length;
+    ${config.scales.map(s => {
+    const cols = parseCols(m.scales[s.id]);
+    const okCount = cols.length === s.items.length;
         return `<tr><td><label class="chk"><input type="checkbox" data-use="${esc(s.id)}" ${m.use[s.id] ? 'checked' : ''}> ${esc(s.shortName || s.name)}</label></td>
-          <td><input type="text" class="md" data-scols="${esc(s.id)}" value="${esc(m.scales[s.id] || '')}" ${m.use[s.id] ? '' : 'disabled'}></td>
+    <td><input type="text" class="md" data-scols="${esc(s.id)}" value="${esc(m.scales[s.id] || '')}" ${m.use[s.id] ? '' : 'disabled'}></td>
           <td class="hint">${m.use[s.id] ? `${okCount ? '✅' : '⚠'} ${cols.length}개 열 / 문항 ${s.items.length}개${okCount ? '' : ' — 개수가 맞지 않습니다'}
             <details><summary>열 제목 보기</summary>${cols.map((c, i) => `${esc(c)} → ${esc(hName(c))}${s.items[i] ? '' : ''}`).join('<br>')}</details>` : '(계산 안 함)'}</td></tr>`;
-      }).join('')}
+    }).join('')}
     </table>
     <div class="bar"><button class="btn" id="b-savemap">이 열 위치를 기본값으로 저장</button><span class="spacer"></span><button class="btn pri" id="b-run">계산하기</button></div>
     <div id="b-msg">${b.msg || ''}</div>
@@ -3217,8 +3219,8 @@ function loadBatchFile(file) {
   const fr = new FileReader();
   fr.onload = () => {
     try {
-      const wb = XLSX.read(new Uint8Array(fr.result), { type: 'array', cellDates: true });
-      batch = { fileName: file.name, wb, sheet: wb.SheetNames[0], rows: [], hasHeader: true, map: defaultMap(), results: null, filter: '', msg: '' };
+    const wb = XLSX.read(new Uint8Array(fr.result), { type: 'array', cellDates: true });
+    batch = { fileName: file.name, wb, sheet: wb.SheetNames[0], rows: [], hasHeader: true, map: defaultMap(), results: null, filter: '', msg: '' };
       readSheet(); renderBatch();
     } catch (e) { alert('파일을 읽지 못했습니다: ' + e.message); }
   };
@@ -4015,5 +4017,5 @@ if (PUBLIC) {
   renderTest();
 }
 </script>
-  </body>
+</body>
 </html>
