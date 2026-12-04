@@ -57,7 +57,7 @@
   .msg { padding: 10px 14px; border-radius: 8px; margin: 10px 0; font-size: 14px; line-height: 1.5; }
   .msg.err { background: #fdecea; color: #a93226; } .msg.ok { background: #e8f6ee; color: #1e8449; } .msg.info { background: #eef6fb; color: #1f618d; }
 
-  /* 검사 화면 */
+
   .q-scale { margin-bottom: 22px; }
   .q-scale h3 { border-left: 5px solid var(--blue); padding-left: 10px; }
   .q-item { padding: 14px 0; border-top: 1px solid var(--line); }
@@ -70,7 +70,7 @@
   .q-opts label.sel { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 700; }
   .scale-pick label { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; cursor: pointer; }
 
-  /* 설정 */
+
   .set-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
   .set-nav button { border: 1px solid var(--line); background: #fff; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: 600; }
   .set-nav button.on { background: var(--text); color: #fff; border-color: var(--text); }
@@ -88,12 +88,12 @@
   .drop { border: 2px dashed #b7c3cd; border-radius: 10px; padding: 34px; text-align: center; background: #fff; }
   .drop.over { border-color: var(--blue); background: #eef6fb; }
 
-  /* 결과 보기 오버레이 */
+
   #overlay { position: fixed; inset: 0; background: rgba(30,40,50,.55); z-index: 50; overflow-y: auto; padding: 20px 10px; display: none; }
   #overlay.on { display: block; }
   .ov-bar { max-width: 650px; margin: 0 auto 10px; display: flex; gap: 8px; justify-content: flex-end; }
 
-  /* 결과지 (기존 ReportTemplate 디자인) */
+
   .mh-greet { display:flex; gap:10px; align-items:center; margin:0 0 12px; padding:8px 10px; background:#f6f9fb; border-radius:12px; }
   .mh-greet img { width:52px; flex:none; }
   .mh-greet div { font-size:13px; line-height:1.5; color:#4a5866; }
@@ -150,27 +150,18 @@
   }
 </style>
 <script>//---------------------------------------------------------------------
-//
-// QR Code Generator for JavaScript
-//
-// Copyright (c) 2009 Kazuhiko Arase
-//
-// URL: http://www.d-project.com/
-//
-// Licensed under the MIT license:
-//  http://www.opensource.org/licenses/mit-license.php
-//
-// The word 'QR Code' is registered trademark of
-// DENSO WAVE INCORPORATED
-//  http://www.denso-wave.com/qrcode/faqpatent-e.html
-//
-//---------------------------------------------------------------------
+
+
+
+
+
+
+
+
 
 var qrcode = function() {
 
-  //---------------------------------------------------------------------
-  // qrcode
-  //---------------------------------------------------------------------
+
 
   /**
    * qrcode
@@ -332,7 +323,7 @@ var qrcode = function() {
       var data = (_errorCorrectionLevel << 3) | maskPattern;
       var bits = QRUtil.getBCHTypeInfo(data);
 
-      // vertical
+
       for (var i = 0; i < 15; i += 1) {
 
         var mod = (!test && ( (bits >> i) & 1) == 1);
@@ -346,7 +337,7 @@ var qrcode = function() {
         }
       }
 
-      // horizontal
+
       for (var i = 0; i < 15; i += 1) {
 
         var mod = (!test && ( (bits >> i) & 1) == 1);
@@ -360,7 +351,7 @@ var qrcode = function() {
         }
       }
 
-      // fixed module
+
       _modules[_moduleCount - 8][8] = (!test);
     };
 
@@ -493,7 +484,7 @@ var qrcode = function() {
         data.write(buffer);
       }
 
-      // calc num max data.
+
       var totalDataCount = 0;
       for (var i = 0; i < rsBlocks.length; i += 1) {
         totalDataCount += rsBlocks[i].dataCount;
@@ -507,17 +498,17 @@ var qrcode = function() {
           + ')';
       }
 
-      // end code
+
       if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
         buffer.put(0, 4);
       }
 
-      // padding
+
       while (buffer.getLengthInBits() % 8 != 0) {
         buffer.putBit(false);
       }
 
-      // padding
+
       while (true) {
 
         if (buffer.getLengthInBits() >= totalDataCount * 8) {
@@ -647,9 +638,9 @@ var qrcode = function() {
 
       var opts = {};
       if (typeof arguments[0] == 'object') {
-        // Called by options.
+
         opts = arguments[0];
-        // overwrite cellSize and margin.
+
         cellSize = opts.cellSize;
         margin = opts.margin;
         alt = opts.alt;
@@ -659,12 +650,12 @@ var qrcode = function() {
       cellSize = cellSize || 2;
       margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
 
-      // Compose alt property surrogate
+
       alt = (typeof alt === 'string') ? {text: alt} : alt || {};
       alt.text = alt.text || null;
       alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
 
-      // Compose title property surrogate
+
       title = (typeof title === 'string') ? {text: title} : title || {};
       title.text = title.text || null;
       title.id = (title.text) ? title.id || 'qrcode-title' : null;
@@ -810,7 +801,7 @@ var qrcode = function() {
             p += '█';
           }
 
-          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+
           ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
         }
 
@@ -855,7 +846,7 @@ var qrcode = function() {
             p = 0;
           }
 
-          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+
           line += p ? white : black;
         }
 
@@ -881,9 +872,7 @@ var qrcode = function() {
     return _this;
   };
 
-  //---------------------------------------------------------------------
-  // qrcode.stringToBytes
-  //---------------------------------------------------------------------
+
 
   qrcode.stringToBytesFuncs = {
     'default' : function(s) {
@@ -898,9 +887,7 @@ var qrcode = function() {
 
   qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
 
-  //---------------------------------------------------------------------
-  // qrcode.createStringToBytes
-  //---------------------------------------------------------------------
+
 
   /**
    * @param unicodeData base64 string of byte array.
@@ -909,7 +896,7 @@ var qrcode = function() {
    */
   qrcode.createStringToBytes = function(unicodeData, numChars) {
 
-    // create conversion map.
+
 
     var unicodeMap = function() {
 
@@ -952,10 +939,10 @@ var qrcode = function() {
           var b = unicodeMap[s.charAt(i)];
           if (typeof b == 'number') {
             if ( (b & 0xff) == b) {
-              // 1byte
+
               bytes.push(b);
             } else {
-              // 2bytes
+
               bytes.push(b >>> 8);
               bytes.push(b & 0xff);
             }
@@ -968,9 +955,7 @@ var qrcode = function() {
     };
   };
 
-  //---------------------------------------------------------------------
-  // QRMode
-  //---------------------------------------------------------------------
+
 
   var QRMode = {
     MODE_NUMBER :    1 << 0,
@@ -979,9 +964,7 @@ var qrcode = function() {
     MODE_KANJI :     1 << 3
   };
 
-  //---------------------------------------------------------------------
-  // QRErrorCorrectionLevel
-  //---------------------------------------------------------------------
+
 
   var QRErrorCorrectionLevel = {
     L : 1,
@@ -990,9 +973,7 @@ var qrcode = function() {
     H : 2
   };
 
-  //---------------------------------------------------------------------
-  // QRMaskPattern
-  //---------------------------------------------------------------------
+
 
   var QRMaskPattern = {
     PATTERN000 : 0,
@@ -1005,9 +986,7 @@ var qrcode = function() {
     PATTERN111 : 7
   };
 
-  //---------------------------------------------------------------------
-  // QRUtil
-  //---------------------------------------------------------------------
+
 
   var QRUtil = function() {
 
@@ -1126,7 +1105,7 @@ var qrcode = function() {
 
       if (1 <= type && type < 10) {
 
-        // 1 - 9
+
 
         switch(mode) {
         case QRMode.MODE_NUMBER    : return 10;
@@ -1139,7 +1118,7 @@ var qrcode = function() {
 
       } else if (type < 27) {
 
-        // 10 - 26
+
 
         switch(mode) {
         case QRMode.MODE_NUMBER    : return 12;
@@ -1152,7 +1131,7 @@ var qrcode = function() {
 
       } else if (type < 41) {
 
-        // 27 - 40
+
 
         switch(mode) {
         case QRMode.MODE_NUMBER    : return 14;
@@ -1174,7 +1153,7 @@ var qrcode = function() {
 
       var lostPoint = 0;
 
-      // LEVEL1
+
 
       for (var row = 0; row < moduleCount; row += 1) {
         for (var col = 0; col < moduleCount; col += 1) {
@@ -1210,7 +1189,7 @@ var qrcode = function() {
         }
       };
 
-      // LEVEL2
+
 
       for (var row = 0; row < moduleCount - 1; row += 1) {
         for (var col = 0; col < moduleCount - 1; col += 1) {
@@ -1225,7 +1204,7 @@ var qrcode = function() {
         }
       }
 
-      // LEVEL3
+
 
       for (var row = 0; row < moduleCount; row += 1) {
         for (var col = 0; col < moduleCount - 6; col += 1) {
@@ -1255,7 +1234,7 @@ var qrcode = function() {
         }
       }
 
-      // LEVEL4
+
 
       var darkCount = 0;
 
@@ -1276,16 +1255,14 @@ var qrcode = function() {
     return _this;
   }();
 
-  //---------------------------------------------------------------------
-  // QRMath
-  //---------------------------------------------------------------------
+
 
   var QRMath = function() {
 
     var EXP_TABLE = new Array(256);
     var LOG_TABLE = new Array(256);
 
-    // initialize tables
+
     for (var i = 0; i < 8; i += 1) {
       EXP_TABLE[i] = 1 << i;
     }
@@ -1326,9 +1303,7 @@ var qrcode = function() {
     return _this;
   }();
 
-  //---------------------------------------------------------------------
-  // qrPolynomial
-  //---------------------------------------------------------------------
+
 
   function qrPolynomial(num, shift) {
 
@@ -1388,261 +1363,259 @@ var qrcode = function() {
         num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
       }
 
-      // recursive call
+
       return qrPolynomial(num, 0).mod(e);
     };
 
     return _this;
   };
 
-  //---------------------------------------------------------------------
-  // QRRSBlock
-  //---------------------------------------------------------------------
+
 
   var QRRSBlock = function() {
 
     var RS_BLOCK_TABLE = [
 
-      // L
-      // M
-      // Q
-      // H
 
-      // 1
+
+
+
+
+
       [1, 26, 19],
       [1, 26, 16],
       [1, 26, 13],
       [1, 26, 9],
 
-      // 2
+
       [1, 44, 34],
       [1, 44, 28],
       [1, 44, 22],
       [1, 44, 16],
 
-      // 3
+
       [1, 70, 55],
       [1, 70, 44],
       [2, 35, 17],
       [2, 35, 13],
 
-      // 4
+
       [1, 100, 80],
       [2, 50, 32],
       [2, 50, 24],
       [4, 25, 9],
 
-      // 5
+
       [1, 134, 108],
       [2, 67, 43],
       [2, 33, 15, 2, 34, 16],
       [2, 33, 11, 2, 34, 12],
 
-      // 6
+
       [2, 86, 68],
       [4, 43, 27],
       [4, 43, 19],
       [4, 43, 15],
 
-      // 7
+
       [2, 98, 78],
       [4, 49, 31],
       [2, 32, 14, 4, 33, 15],
       [4, 39, 13, 1, 40, 14],
 
-      // 8
+
       [2, 121, 97],
       [2, 60, 38, 2, 61, 39],
       [4, 40, 18, 2, 41, 19],
       [4, 40, 14, 2, 41, 15],
 
-      // 9
+
       [2, 146, 116],
       [3, 58, 36, 2, 59, 37],
       [4, 36, 16, 4, 37, 17],
       [4, 36, 12, 4, 37, 13],
 
-      // 10
+
       [2, 86, 68, 2, 87, 69],
       [4, 69, 43, 1, 70, 44],
       [6, 43, 19, 2, 44, 20],
       [6, 43, 15, 2, 44, 16],
 
-      // 11
+
       [4, 101, 81],
       [1, 80, 50, 4, 81, 51],
       [4, 50, 22, 4, 51, 23],
       [3, 36, 12, 8, 37, 13],
 
-      // 12
+
       [2, 116, 92, 2, 117, 93],
       [6, 58, 36, 2, 59, 37],
       [4, 46, 20, 6, 47, 21],
       [7, 42, 14, 4, 43, 15],
 
-      // 13
+
       [4, 133, 107],
       [8, 59, 37, 1, 60, 38],
       [8, 44, 20, 4, 45, 21],
       [12, 33, 11, 4, 34, 12],
 
-      // 14
+
       [3, 145, 115, 1, 146, 116],
       [4, 64, 40, 5, 65, 41],
       [11, 36, 16, 5, 37, 17],
       [11, 36, 12, 5, 37, 13],
 
-      // 15
+
       [5, 109, 87, 1, 110, 88],
       [5, 65, 41, 5, 66, 42],
       [5, 54, 24, 7, 55, 25],
       [11, 36, 12, 7, 37, 13],
 
-      // 16
+
       [5, 122, 98, 1, 123, 99],
       [7, 73, 45, 3, 74, 46],
       [15, 43, 19, 2, 44, 20],
       [3, 45, 15, 13, 46, 16],
 
-      // 17
+
       [1, 135, 107, 5, 136, 108],
       [10, 74, 46, 1, 75, 47],
       [1, 50, 22, 15, 51, 23],
       [2, 42, 14, 17, 43, 15],
 
-      // 18
+
       [5, 150, 120, 1, 151, 121],
       [9, 69, 43, 4, 70, 44],
       [17, 50, 22, 1, 51, 23],
       [2, 42, 14, 19, 43, 15],
 
-      // 19
+
       [3, 141, 113, 4, 142, 114],
       [3, 70, 44, 11, 71, 45],
       [17, 47, 21, 4, 48, 22],
       [9, 39, 13, 16, 40, 14],
 
-      // 20
+
       [3, 135, 107, 5, 136, 108],
       [3, 67, 41, 13, 68, 42],
       [15, 54, 24, 5, 55, 25],
       [15, 43, 15, 10, 44, 16],
 
-      // 21
+
       [4, 144, 116, 4, 145, 117],
       [17, 68, 42],
       [17, 50, 22, 6, 51, 23],
       [19, 46, 16, 6, 47, 17],
 
-      // 22
+
       [2, 139, 111, 7, 140, 112],
       [17, 74, 46],
       [7, 54, 24, 16, 55, 25],
       [34, 37, 13],
 
-      // 23
+
       [4, 151, 121, 5, 152, 122],
       [4, 75, 47, 14, 76, 48],
       [11, 54, 24, 14, 55, 25],
       [16, 45, 15, 14, 46, 16],
 
-      // 24
+
       [6, 147, 117, 4, 148, 118],
       [6, 73, 45, 14, 74, 46],
       [11, 54, 24, 16, 55, 25],
       [30, 46, 16, 2, 47, 17],
 
-      // 25
+
       [8, 132, 106, 4, 133, 107],
       [8, 75, 47, 13, 76, 48],
       [7, 54, 24, 22, 55, 25],
       [22, 45, 15, 13, 46, 16],
 
-      // 26
+
       [10, 142, 114, 2, 143, 115],
       [19, 74, 46, 4, 75, 47],
       [28, 50, 22, 6, 51, 23],
       [33, 46, 16, 4, 47, 17],
 
-      // 27
+
       [8, 152, 122, 4, 153, 123],
       [22, 73, 45, 3, 74, 46],
       [8, 53, 23, 26, 54, 24],
       [12, 45, 15, 28, 46, 16],
 
-      // 28
+
       [3, 147, 117, 10, 148, 118],
       [3, 73, 45, 23, 74, 46],
       [4, 54, 24, 31, 55, 25],
       [11, 45, 15, 31, 46, 16],
 
-      // 29
+
       [7, 146, 116, 7, 147, 117],
       [21, 73, 45, 7, 74, 46],
       [1, 53, 23, 37, 54, 24],
       [19, 45, 15, 26, 46, 16],
 
-      // 30
+
       [5, 145, 115, 10, 146, 116],
       [19, 75, 47, 10, 76, 48],
       [15, 54, 24, 25, 55, 25],
       [23, 45, 15, 25, 46, 16],
 
-      // 31
+
       [13, 145, 115, 3, 146, 116],
       [2, 74, 46, 29, 75, 47],
       [42, 54, 24, 1, 55, 25],
       [23, 45, 15, 28, 46, 16],
 
-      // 32
+
       [17, 145, 115],
       [10, 74, 46, 23, 75, 47],
       [10, 54, 24, 35, 55, 25],
       [19, 45, 15, 35, 46, 16],
 
-      // 33
+
       [17, 145, 115, 1, 146, 116],
       [14, 74, 46, 21, 75, 47],
       [29, 54, 24, 19, 55, 25],
       [11, 45, 15, 46, 46, 16],
 
-      // 34
+
       [13, 145, 115, 6, 146, 116],
       [14, 74, 46, 23, 75, 47],
       [44, 54, 24, 7, 55, 25],
       [59, 46, 16, 1, 47, 17],
 
-      // 35
+
       [12, 151, 121, 7, 152, 122],
       [12, 75, 47, 26, 76, 48],
       [39, 54, 24, 14, 55, 25],
       [22, 45, 15, 41, 46, 16],
 
-      // 36
+
       [6, 151, 121, 14, 152, 122],
       [6, 75, 47, 34, 76, 48],
       [46, 54, 24, 10, 55, 25],
       [2, 45, 15, 64, 46, 16],
 
-      // 37
+
       [17, 152, 122, 4, 153, 123],
       [29, 74, 46, 14, 75, 47],
       [49, 54, 24, 10, 55, 25],
       [24, 45, 15, 46, 46, 16],
 
-      // 38
+
       [4, 152, 122, 18, 153, 123],
       [13, 74, 46, 32, 75, 47],
       [48, 54, 24, 14, 55, 25],
       [42, 45, 15, 32, 46, 16],
 
-      // 39
+
       [20, 147, 117, 4, 148, 118],
       [40, 75, 47, 7, 76, 48],
       [43, 54, 24, 22, 55, 25],
       [10, 45, 15, 67, 46, 16],
 
-      // 40
+
       [19, 148, 118, 6, 149, 119],
       [18, 75, 47, 31, 76, 48],
       [34, 54, 24, 34, 55, 25],
@@ -1704,9 +1677,7 @@ var qrcode = function() {
     return _this;
   }();
 
-  //---------------------------------------------------------------------
-  // qrBitBuffer
-  //---------------------------------------------------------------------
+
 
   var qrBitBuffer = function() {
 
@@ -1751,9 +1722,7 @@ var qrcode = function() {
     return _this;
   };
 
-  //---------------------------------------------------------------------
-  // qrNumber
-  //---------------------------------------------------------------------
+
 
   var qrNumber = function(data) {
 
@@ -1808,9 +1777,7 @@ var qrcode = function() {
     return _this;
   };
 
-  //---------------------------------------------------------------------
-  // qrAlphaNum
-  //---------------------------------------------------------------------
+
 
   var qrAlphaNum = function(data) {
 
@@ -1871,9 +1838,7 @@ var qrcode = function() {
     return _this;
   };
 
-  //---------------------------------------------------------------------
-  // qr8BitByte
-  //---------------------------------------------------------------------
+
 
   var qr8BitByte = function(data) {
 
@@ -1900,9 +1865,7 @@ var qrcode = function() {
     return _this;
   };
 
-  //---------------------------------------------------------------------
-  // qrKanji
-  //---------------------------------------------------------------------
+
 
   var qrKanji = function(data) {
 
@@ -1914,7 +1877,7 @@ var qrcode = function() {
       throw 'sjis not supported.';
     }
     !function(c, code) {
-      // self test for sjis support.
+
       var test = stringToBytes(c);
       if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
         throw 'sjis not supported.';
@@ -1966,13 +1929,9 @@ var qrcode = function() {
     return _this;
   };
 
-  //=====================================================================
-  // GIF Support etc.
-  //
 
-  //---------------------------------------------------------------------
-  // byteArrayOutputStream
-  //---------------------------------------------------------------------
+
+
 
   var byteArrayOutputStream = function() {
 
@@ -2023,9 +1982,7 @@ var qrcode = function() {
     return _this;
   };
 
-  //---------------------------------------------------------------------
-  // base64EncodeOutputStream
-  //---------------------------------------------------------------------
+
 
   var base64EncodeOutputStream = function() {
 
@@ -2042,7 +1999,7 @@ var qrcode = function() {
 
     var encode = function(n) {
       if (n < 0) {
-        // error.
+
       } else if (n < 26) {
         return 0x41 + n;
       } else if (n < 52) {
@@ -2078,7 +2035,7 @@ var qrcode = function() {
       }
 
       if (_length % 3 != 0) {
-        // padding
+
         var padlen = 3 - _length % 3;
         for (var i = 0; i < padlen; i += 1) {
           _base64 += '=';
@@ -2093,9 +2050,7 @@ var qrcode = function() {
     return _this;
   };
 
-  //---------------------------------------------------------------------
-  // base64DecodeInputStream
-  //---------------------------------------------------------------------
+
 
   var base64DecodeInputStream = function(str) {
 
@@ -2124,7 +2079,7 @@ var qrcode = function() {
           _buflen = 0;
           return -1;
         } else if (c.match(/^\s$/) ) {
-          // ignore if whitespace.
+
           continue;
         }
 
@@ -2156,9 +2111,7 @@ var qrcode = function() {
     return _this;
   };
 
-  //---------------------------------------------------------------------
-  // gifImage (B/W)
-  //---------------------------------------------------------------------
+
 
   var gifImage = function(width, height) {
 
@@ -2174,13 +2127,11 @@ var qrcode = function() {
 
     _this.write = function(out) {
 
-      //---------------------------------
-      // GIF Signature
+
 
       out.writeString('GIF87a');
 
-      //---------------------------------
-      // Screen Descriptor
+
 
       out.writeShort(_width);
       out.writeShort(_height);
@@ -2189,21 +2140,19 @@ var qrcode = function() {
       out.writeByte(0);
       out.writeByte(0);
 
-      //---------------------------------
-      // Global Color Map
 
-      // black
+
+
       out.writeByte(0x00);
       out.writeByte(0x00);
       out.writeByte(0x00);
 
-      // white
+
       out.writeByte(0xff);
       out.writeByte(0xff);
       out.writeByte(0xff);
 
-      //---------------------------------
-      // Image Descriptor
+
 
       out.writeString(',');
       out.writeShort(0);
@@ -2212,11 +2161,9 @@ var qrcode = function() {
       out.writeShort(_height);
       out.writeByte(0);
 
-      //---------------------------------
-      // Local Color Map
 
-      //---------------------------------
-      // Raster Data
+
+
 
       var lzwMinCodeSize = 2;
       var raster = getLZWRaster(lzwMinCodeSize);
@@ -2235,8 +2182,7 @@ var qrcode = function() {
       out.writeBytes(raster, offset, raster.length - offset);
       out.writeByte(0x00);
 
-      //---------------------------------
-      // GIF Terminator
+
       out.writeString(';');
     };
 
@@ -2281,7 +2227,7 @@ var qrcode = function() {
       var endCode = (1 << lzwMinCodeSize) + 1;
       var bitLength = lzwMinCodeSize + 1;
 
-      // Setup LZWTable
+
       var table = lzwTable();
 
       for (var i = 0; i < clearCode; i += 1) {
@@ -2293,7 +2239,7 @@ var qrcode = function() {
       var byteOut = byteArrayOutputStream();
       var bitOut = bitOutputStream(byteOut);
 
-      // clear code
+
       bitOut.write(clearCode, bitLength);
 
       var dataIndex = 0;
@@ -2329,7 +2275,7 @@ var qrcode = function() {
 
       bitOut.write(table.indexOf(s), bitLength);
 
-      // end code
+
       bitOut.write(endCode, bitLength);
 
       bitOut.flush();
@@ -2391,17 +2337,16 @@ var qrcode = function() {
     return 'data:image/gif;base64,' + base64;
   };
 
-  //---------------------------------------------------------------------
-  // returns qrcode function.
+
 
   return qrcode;
 }();
 
-// multibyte support
+
 !function() {
 
   qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
-    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+
     function toUTF8Array(str) {
       var utf8 = [];
       for (var i=0; i < str.length; i++) {
@@ -2416,12 +2361,12 @@ var qrcode = function() {
               0x80 | ((charcode>>6) & 0x3f),
               0x80 | (charcode & 0x3f));
         }
-        // surrogate pair
+
         else {
           i++;
-          // UTF-16 encodes 0x10000-0x10FFFF by
-          // subtracting 0x10000 and splitting the
-          // 20 bits of 0x0-0xFFFFF into two halves
+
+
+
           charcode = 0x10000 + (((charcode & 0x3ff)<<10)
             | (str.charCodeAt(i) & 0x3ff));
           utf8.push(0xf0 | (charcode >>18),
@@ -2477,9 +2422,9 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   <h1>📋 정신건강 자가검진</h1>
   <nav class="tabs" id="tabs">
     <button data-tab="test" class="on">검사하기</button>
+    <button data-tab="settings">척도·행사 설정 관리</button>
     <button data-tab="batch">엑셀 일괄처리</button>
     <button data-tab="records">검사 기록</button>
-    <button data-tab="settings">척도·설정 관리</button>
     <button id="admin-open" title="자가검진 결과 관리 홈페이지를 새 창으로 엽니다">결과 관리 ↗</button>
   </nav>
 </header>
@@ -2503,9 +2448,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 
 <script>
 'use strict';
-/* =====================================================================
-   기본 설정 (처음 실행하거나 '기본값으로 초기화' 할 때 사용)
-   ===================================================================== */
+
 const OPT_PHQ = [
   { label: '전혀 방해받지 않았다', score: 0 },
   { label: '며칠 동안 방해 받았다', score: 1 },
@@ -2628,11 +2571,21 @@ const DEFAULT_CONFIG = {
   ]
 };
 
-/* =====================================================================
-   공통 도구
-   ===================================================================== */
+
 const LEVELS = ['양호', '주의', '위험'];
-const LSP = window.GUNGU_MODE ? 'mhsg_' : 'mhs_';   // 군·구판은 저장 이름을 따로 씀
+// 국립정신건강센터 한국인 아동·청소년 우울·불안 척도(2026) 심각도 구간 [정상, 경도, 중등도, 고도 최소점수, 종류]
+const NC_PRE = { '우울-아동 (NDS-C)': [0, 21, 28, 35, 'd'], '우울-청소년 (NDS-A)': [0, 33, 43, 53, 'd'], '불안-아동 (NAS-C)': [0, 12, 16, 20, 'a'], '불안-청소년 (NAS-A)': [0, 16, 21, 26, 'a'] };
+const NC_G = [['정상', '양호'], ['경도', '주의'], ['중등도', '위험'], ['고도', '위험']];
+const NC_TXT = { d: [
+  '우울과 관련된 어려움이 거의 없거나 걱정할 만한 수준이 아닙니다. 지금처럼 몸과 마음을 잘 돌보며 지내길 바랍니다.',
+  '가벼운 우울감이 있을 수 있습니다. 당장 걱정할 수준은 아니지만 기분의 변화를 잘 살펴보고, 힘든 마음이 계속되면 부모님이나 선생님 등 믿을 수 있는 어른에게 이야기해 보세요.',
+  '우울감이 꽤 있는 상태로, 공부나 친구 관계 등 일상생활에 영향을 줄 수 있습니다. 혼자 참지 말고 정신건강 전문가와 상담하여 자세한 평가를 받아 보기를 권합니다.',
+  '우울감이 높은 상태로, 공부나 친구 관계 등 일상생활이 많이 힘들 수 있습니다. 가능한 한 빨리 정신건강 전문가와 상담하여 자세한 평가와 도움을 받기를 권합니다.'], a: [
+  '불안과 관련된 어려움이 거의 없거나 걱정할 만한 수준이 아닙니다. 지금처럼 편안한 마음을 잘 지켜 나가길 바랍니다.',
+  '가벼운 걱정이나 긴장이 있을 수 있습니다. 당장 걱정할 수준은 아니지만 마음의 변화를 잘 살펴보고, 불안한 마음이 계속되면 부모님이나 선생님 등 믿을 수 있는 어른에게 이야기해 보세요.',
+  '걱정과 불안이 꽤 있는 상태로, 공부나 친구 관계 등 일상생활에 영향을 줄 수 있습니다. 혼자 참지 말고 정신건강 전문가와 상담하여 자세한 평가를 받아 보기를 권합니다.',
+  '걱정과 불안이 높은 상태로, 공부나 친구 관계 등 일상생활이 많이 힘들 수 있습니다. 가능한 한 빨리 정신건강 전문가와 상담하여 자세한 평가와 도움을 받기를 권합니다.'] };
+const LSP = window.GUNGU_MODE ? 'mhsg_' : 'mhs_';
 const LS_CFG = LSP + 'config_v1', LS_REC = LSP + 'records_v1';
 const $ = (s, r = document) => r.querySelector(s);
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -2646,7 +2599,7 @@ function evGone() { try { const h = JSON.parse(localStorage.getItem(LS_EVGONE())
 function evSnap(cfg) {
   try { const evs = (cfg && cfg.events) || [], h = evHist(), last = h[h.length - 1], sig = JSON.stringify(evs);
     if (last && JSON.stringify(last.events) === sig) return;
-    // 이전 기록에는 있었는데 이번에 빠진 행사는 '지워진 행사'로 따로 남김
+
     if (last) { const now = new Set(evs.map(e => e.id)), g = evGone(); last.events.filter(e => !now.has(e.id)).forEach(e => { g.push({ at: new Date().toLocaleString('ko-KR'), ev: e }); }); localStorage.setItem(LS_EVGONE(), JSON.stringify(g.slice(-100))); }
     if (!evs.length && !(last && last.events.length)) return;
     h.push({ at: new Date().toLocaleString('ko-KR'), n: evs.length, events: evs }); localStorage.setItem(LS_EVHIST(), JSON.stringify(h.slice(-40)));
@@ -2688,7 +2641,7 @@ function saveWb(wb, name) { const out = XLSX.write(wb, { bookType: 'xlsx', type:
 /* =====================================================================
    판정 엔진
    ===================================================================== */
-// 응답 문자열 → 보기 번호 (띄어쓰기 무시, 포함 여부, 숫자 점수 순으로 매칭)
+
 function matchOption(item, raw) {
   const a = norm(raw); if (!a) return -1;
   let idx = item.options.findIndex(o => norm(o.label) === a); if (idx >= 0) return idx;
@@ -2701,9 +2654,14 @@ function matchOption(item, raw) {
   }
   return -1;
 }
+// 역문항: (보기 최고점 + 최저점) − 고른 점수
+function itemScore(it, k) {
+  const v = Number(it.options[k].score) || 0; if (!it.rev) return v;
+  const a = it.options.map(o => Number(o.score) || 0); return Math.max(...a) + Math.min(...a) - v;
+}
 function maxScore(scale) { return scale.items.reduce((s, it) => s + Math.max(0, ...it.options.map(o => Number(o.score) || 0)), 0); }
 
-// 건너뛰기 반영: 건너뛰기 보기를 고른 문항 다음부터는 -2(해당 없음)
+
 function effectiveAnswers(scale, ans) {
   const eff = []; let stop = false;
   scale.items.forEach((it, i) => {
@@ -2715,16 +2673,17 @@ function effectiveAnswers(scale, ans) {
 }
 function evalScale(scale, ans) {
   const eff = effectiveAnswers(scale, ans);
-  let score = 0, answered = 0, missing = 0;
+  let score = 0, answered = 0, missing = 0; const alert = [];
   eff.forEach((k, i) => {
-    if (k >= 0) { answered++; score += Number(scale.items[i].options[k].score) || 0; }
+    if (k >= 0) { answered++; const v = itemScore(scale.items[i], k); score += v; if (scale.items[i].alert && v >= 1) alert.push(i + 1); }
     else if (k === -1) missing++;
   });
   if (answered === 0) return null;
   if (scale.method === 'sum') {
-    const lv = [...scale.levels].sort((x, y) => Number(x.min) - Number(y.min)).filter(l => score >= Number(l.min)).pop()
-      || { level: '양호', desc: '' };
-    return { score, label: String(score), level: lv.level, desc: lv.desc, missing };
+    const lvs = [...scale.levels].sort((x, y) => Number(x.min) - Number(y.min));
+    const lv = lvs.filter(l => score >= Number(l.min)).pop() || { level: '양호', desc: '' };
+    const grades = lvs.some(l => l.grade) ? lvs.map(l => [l.grade || l.level, l.level]) : null;
+    return { score, label: String(score), level: lv.level, desc: lv.desc, grade: grades ? (lv.grade || lv.level) : '', grades, alert, missing };
   }
   for (const r of scale.rules) {
     const tests = (r.conds || []).map(c => eff[c.item] >= 0 && (c.answers || []).includes(eff[c.item]));
@@ -2756,7 +2715,7 @@ function findRegion(cfg, region) {
   const k = regionKey(region); if (!k) return null;
   return cfg.regions.find(r => regionKey(r.name) === k || regionKey(r.display) === k) || null;
 }
-// 한 사람의 결과지 데이터(스냅샷) 만들기
+
 function buildSnapshot(cfg, person, answersById, dateStr) {
   const scales = [], resById = {};
   cfg.scales.forEach(s => {
@@ -2766,7 +2725,7 @@ function buildSnapshot(cfg, person, answersById, dateStr) {
     if (!r) return;
     const eff = effectiveAnswers(s, answersById[s.id]);
     scales.push({ id: s.id, name: s.name, shortName: s.shortName, intro: s.intro, method: s.method,
-      score: r.score, label: r.label, level: r.level, desc: r.desc, missing: r.missing,
+      score: r.score, label: r.label, level: r.level, desc: r.desc, missing: r.missing, grade: r.grade || '', grades: r.grades || null, alert: r.alert || [],
       answers: eff.map((k, i) => k >= 0 ? s.items[i].options[k].label : (k === -2 ? '(해당없음)' : '')) });
   });
   const total = evalTotal(cfg, resById);
@@ -2787,13 +2746,13 @@ const MH_RESULT = {
   '주의': ['caution', '최근 마음이 다소 지쳐 있을 수 있습니다. 힘든 점이 있다면 가까운 정신건강 상담기관과 이야기 나눠 보시기 바랍니다.'],
   '위험': ['risk', '현재 많이 힘든 상태일 수 있습니다. 혼자 견디지 마시고 지금 바로 전문 상담을 받아 보시기 바랍니다.']
 };
-// 군·구판: 센터 캐릭터·로고 대신 그 군·구가 설정에서 넣은 그림을 씀 (없으면 그림 없이)
+
 const BRAND_KEYS = [['logo', '기관 로고', '참여자 화면·결과지 맨 아래'], ['greet', '캐릭터 · 첫 화면', '검사 시작 안내 옆'], ['good', '캐릭터 · 결과 양호', ''], ['caution', '캐릭터 · 결과 주의', ''], ['risk', '캐릭터 · 결과 위험', '']];
 function mhImg(k) {
   if (!GUNGU) return MH_IMG[k] || '';
   const b = config.brand || {};
   if (k === 'logo') return b.logo || '';
-  return b[k] || b.greet || b.good || b.caution || b.risk || '';   // 한 장만 넣으면 그 한 장을 모든 화면에
+  return b[k] || b.greet || b.good || b.caution || b.risk || '';
 }
 const mhLogo = () => { const src = mhImg('logo'); return src ? `<img class="mh-logo" src="${src}" alt="${esc(GUNGU ? (config.orgName || '기관 로고') : '인천광역시자살예방센터')}">` : ''; };
 function renderReport(sn) {
@@ -2803,10 +2762,11 @@ function renderReport(sn) {
       <div class="result-title">${esc(s.name)}</div>
       ${s.intro ? `<div class="desc-text">${esc(s.intro)}</div>` : ''}
       <div class="score-box">※ 당신의 ${esc(s.shortName || s.name)} ${s.method === 'sum'
-        ? `수치는 <span style="color:#2980b9">${esc(s.score)}</span> 입니다.`
+        ? `수치는 <span style="color:#2980b9">${esc(s.score)}</span>${s.grade ? `점으로 <b>${esc(s.grade)}</b> 수준` : ''} 입니다.`
         : `평가는 <span style="color:#c0392b">${esc(s.label)}</span> 입니다.`}</div>
-      <div class="level-bar">${LEVELS.map(l => `<div class="level-item ${s.level === l ? 'active-' + l : ''}">${l}</div>`).join('')}</div>
+      <div class="level-bar">${(s.grades || LEVELS.map(l => [l, l])).map(([g, l]) => `<div class="level-item ${(s.grades ? s.grade === g : s.level === l) ? 'active-' + l : ''}">${esc(g)}</div>`).join('')}</div>
       ${s.desc ? `<div class="comment-box"><span>👩‍⚕️</span><div>${esc(s.desc)}</div></div>` : ''}
+      ${s.alert && s.alert.length ? `<div class="crisis" style="font-size:14px;margin:10px 0 0">※ ${s.alert.join('·')}번 문항 응답을 보면 지금 많이 힘들 수 있습니다. 혼자 견디지 말고 <a href="tel:109">☎ 109</a> (자살예방상담전화, 24시간)나 가까운 정신건강복지센터에 꼭 이야기해 주세요.</div>` : ''}
       ${s.missing ? `<div class="incomplete">※ 미응답 ${s.missing}문항이 있어 결과가 실제보다 낮게 나왔을 수 있습니다.</div>` : ''}
     </div>`).join('');
   const total = sn.total ? `
@@ -2869,13 +2829,13 @@ function migrate(c) {
   c.scales.forEach(s => { s.levels = s.levels || []; s.rules = s.rules || []; s.default = s.default || { label: '', level: '양호', desc: '' }; });
   return c;
 }
-const PUBLIC = !!window.PUBLIC_MODE;   // 참여자용 화면(p.html)
+const PUBLIC = !!window.PUBLIC_MODE;
 /* 군·구판: 결과·설정을 센터가 운영하는 군·구 공용 저장소로 보내고, 어느 군·구인지 g 로 구분 */
 const GUNGU = !!window.GUNGU_MODE;
 const PUBLIC_G = PUBLIC && GUNGU ? (new URLSearchParams(location.search).get('g') || '').trim().slice(0, 20) : '';
-let GUNGU_PUB = '';   // 군·구판 참여자 화면 주소 (selfcheck-config.json 또는 이 페이지 옆 p.html)
+let GUNGU_PUB = '';
 const gOf = () => PUBLIC ? PUBLIC_G : String(config.gungu || '').trim();
-const withG = o => (GUNGU ? Object.assign(o, { g: gOf() }, PUBLIC ? {} : { gk: lsLoad(LSP + 'gkey') || '' }) : o);   // 직원 기기는 확인된 군·구 비밀번호도 함께 보냄
+const withG = o => (GUNGU ? Object.assign(o, { g: gOf() }, PUBLIC ? {} : { gk: lsLoad(LSP + 'gkey') || '' }) : o);
 const cfgUrl = api => api + '?action=config' + (GUNGU ? '&g=' + encodeURIComponent(gOf()) : '');
 let config = PUBLIC ? clone(DEFAULT_CONFIG) : migrate(lsLoad(LS_CFG) || clone(DEFAULT_CONFIG));
 if (!PUBLIC) { evSnap(config); setTimeout(() => { try { if ((config.events || []).length) return; const last = evHist().slice().reverse().find(x => x.events && x.events.length); if (!last) return;
@@ -2883,10 +2843,31 @@ if (!PUBLIC) { evSnap(config); setTimeout(() => { try { if ((config.events || []
 let records = PUBLIC ? [] : (lsLoad(LS_REC) || []);
 let storageOK = lsSave('mhs_probe', 1);
 let draft = clone(config), dirty = false, setSub = 'scales', selScale = 0;
-// 참여자 화면 설정의 ‘버전’(마지막으로 받아오거나 반영한 시각) — 다른 직원이 그 사이에 반영했는지 확인용
+
 const LS_PUBBASE = LSP + 'pubbase', LS_PUBBASE_CFG = LSP + 'pubbase_cfg';
-let pulledBase = null;   // 받아오기 후 아직 ‘저장’ 전인 {ver, cfg}
+let pulledBase = null;
 function setPubBase(ver, cfg) { lsSave(LS_PUBBASE, ver); lsSave(LS_PUBBASE_CFG, cfg); }
+if (!PUBLIC && !GUNGU) setTimeout(() => { try {
+  const api = config.api; if (!api) return;
+  const note = (t, k) => { let b = document.getElementById('ap-note'); if (!b) { b = document.createElement('div'); b.id = 'ap-note'; b.title = '누르면 닫힘';
+      b.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:9999;max-width:440px;padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.5;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer'; b.onclick = () => b.remove(); document.body.appendChild(b); }
+    b.style.background = k ? '#fdecea' : '#e8f5e9'; b.style.color = k ? '#a12622' : '#1b5e20'; b.textContent = t; setTimeout(() => b.remove(), k ? 15000 : 7000); };
+  const ver = lsLoad(LS_PUBBASE), base = lsLoad(LS_PUBBASE_CFG);
+  fetch(api + '?action=config', { cache: 'no-store' }).then(r => r.json()).then(r => {
+    if (!r.ok || !r.config) return;
+    if (ver && r.updatedAt === ver) return note(`참여자 화면 설정이 최신입니다 (${r.updatedAt} 반영).`);
+    const BTN = '‘척도·행사 설정 관리 → 설정 파일 → 참여자 화면 설정 받아오기’';
+    if (dirty) return note(`저장하지 않은 수정이 있어 참여자 화면 설정(${r.updatedAt} 반영)을 자동으로 받지 않았습니다. 필요하면 ${BTN}를 눌러 주세요.`, 1);
+    if (!base) return note(`이 PC에서는 아직 받아온 적이 없어 자동으로 받지 않았습니다. ${BTN}를 한 번 눌러 주세요. 다음부터는 켤 때 자동으로 받아옵니다.`, 1);
+    const mineCh = cfgDiffLabels(base, config).filter(x => x !== CFG_LABEL.api);
+    if (mineCh.length) return note(`이 PC에서 고친 뒤 아직 반영하지 않은 내용(${mineCh.slice(0, 3).join(', ')}${mineCh.length > 3 ? ' 등' : ''})이 있어 다른 직원이 반영한 설정(${r.updatedAt})을 자동으로 받지 않았습니다. ‘참여자 화면에 바로 반영’을 누르면 두 사람의 변경을 합쳐 반영합니다.`, 1);
+    const nc = migrate(r.config); nc.api = config.api; if (config.gungu) nc.gungu = config.gungu;
+    const ids = new Set((nc.events || []).map(e => e.id)), mine = (config.events || []).filter(e => !ids.has(e.id)); if (mine.length) nc.events = [...(nc.events || []), ...clone(mine)];
+    config = nc; lsSave(LS_CFG, config); setPubBase(r.updatedAt || '', clone(config)); draft = clone(config); selScale = 0; newTest();
+    if (typeof curTab !== 'undefined' && curTab === 'settings') renderSettings();
+    note(`참여자 화면 설정(${r.updatedAt} 반영)을 자동으로 받아왔습니다.`);
+  }).catch(() => note('참여자 화면 설정을 받아오지 못했습니다(인터넷 연결 확인). 이전 설정 그대로 씁니다.', 1));
+} catch (e) { } }, 1500);
 
 /* 동시 수정 합치기 (3-way): base = 마지막으로 받아오거나 반영한 설정, mine = 이 기기, theirs = 다른 직원이 먼저 반영한 설정
    척도·행사는 하나씩, 나머지는 항목별로 비교해서
@@ -2899,9 +2880,9 @@ function mergeCfg(base, mine, theirs) {
   const out = clone(theirs), changes = [], conflicts = [];
   const pick = (label, b, m, t, set) => {
     const mc = J(m) !== J(b), tc = J(t) !== J(b);
-    if (!mc) return;                                   // 내가 안 바꿈 → 상대 것 그대로
-    if (!tc || J(m) === J(t)) { set(m); if (J(m) !== J(t)) changes.push(label); return; }   // 나만 바꿈
-    conflicts.push({ label, mine: m, theirs: t, set });   // 둘 다 다르게 바꿈
+    if (!mc) return;
+    if (!tc || J(m) === J(t)) { set(m); if (J(m) !== J(t)) changes.push(label); return; }
+    conflicts.push({ label, mine: m, theirs: t, set });
   };
   const keys = new Set([...Object.keys(base), ...Object.keys(mine), ...Object.keys(theirs)]);
   keys.forEach(k => {
@@ -2918,7 +2899,7 @@ function mergeCfg(base, mine, theirs) {
       const label = `${nm} ‘${(M[id] || T[id] || B[id]).name || id}’`;
       pick(label, B[id], M[id], T[id], v => { if (v === undefined) delete cur[id]; else cur[id] = clone(v); });
     });
-    // 순서: 내가 순서를 바꿨고 상대는 안 바꿨으면 내 순서, 아니면 상대 순서 (새로 생긴 것은 뒤에)
+
     const ord = arr => (arr || []).map(x => x.id);
     const bo = ord(base[k]), common = o => o.filter(id => bo.includes(id));
     const useMine = J(common(ord(mine[k]))) !== J(bo.filter(id => ord(mine[k]).includes(id))) && J(common(ord(theirs[k]))) === J(bo.filter(id => ord(theirs[k]).includes(id)));
@@ -2928,7 +2909,7 @@ function mergeCfg(base, mine, theirs) {
   const finish = () => { ['scales', 'events'].forEach(k => { const { ids, cur } = out[k]; out[k] = ids.filter(id => cur[id]).map(id => cur[id]); }); return out; };
   return { conflicts, changes, finish };
 }
-function cfgDiffLabels(a, b) {   // a → b 에서 바뀐 항목 이름들 (안내용)
+function cfgDiffLabels(a, b) {
   const r = mergeCfg(a, a, b); const J = x => JSON.stringify(x === undefined ? null : x);
   const out = [];
   Object.keys(CFG_LABEL).forEach(k => { if (J(a[k]) !== J(b[k])) out.push(CFG_LABEL[k]); });
@@ -2939,7 +2920,7 @@ function cfgDiffLabels(a, b) {   // a → b 에서 바뀐 항목 이름들 (안�
 }
 let curTab = 'test';
 
-// 이름: 한글·영문 2글자 이상 (숫자·기호만 있는 별칭 방지) / 휴대폰: 01X로 시작하는 10~11자리
+
 function validName(n) { n = String(n || '').trim(); return n.length >= 2 && /^[가-힣a-zA-Z][가-힣a-zA-Z\s.·]*$/.test(n); }
 function validPhone(v) { return /^01[016789]\d{7,8}$/.test(String(v || '').replace(/[^0-9]/g, '')); }
 function saveRecords() { if (!lsSave(LS_REC, records)) alert('기록을 저장하지 못했습니다. 브라우저 저장공간이 막혀 있을 수 있습니다. 검사 기록 탭에서 엑셀로 내려받아 보관해 주세요.'); }
@@ -2955,7 +2936,7 @@ if (PUBLIC || GUNGU) $('#admin-open').remove();
 else $('#admin-open').addEventListener('click', () => {
   const u = lsLoad(LS_ADMIN);
   if (u) { window.open(u, '_blank'); return; }
-  alert('결과 관리 홈페이지 주소가 아직 없습니다.\n척도·설정 관리 → 기본 설정 → ‘결과 관리 홈페이지 주소’에 한 번만 넣어 주세요.');
+  alert('결과 관리 홈페이지 주소가 아직 없습니다.\n척도·행사 설정 관리 → 기본 설정 → ‘결과 관리 홈페이지 주소’에 한 번만 넣어 주세요.');
   setSub = 'basic'; $('#tabs button[data-tab="settings"]').click();
   setTimeout(() => { const el = $('#admin-url'); if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); } }, 50);
 });
@@ -2975,7 +2956,7 @@ let test = null;
 const PUBLIC_EVENT = PUBLIC ? (new URLSearchParams(location.search).get('e') || '').replace(/[^a-z0-9]/gi, '') : '';
 const findEvent = id => id ? (config.events || []).find(e => e.id === id) || null : null;
 const curEvent = () => test ? findEvent(test.eventId) : null;
-// 행사 상태: 종료 체크 또는 예약 종료 시각이 지나면 'closed', 예약 시작 전이면 'before', 그 외 'open'
+
 const EV_CLOSED_DEFAULT = '종료된 행사입니다. 참여해 주셔서 감사합니다.\n마음이 힘드실 때는 언제든 ☎ 109 (24시간)로 연락하세요.';
 const evTime = v => { if (!v) return null; const d = new Date(v); return isNaN(d) ? null : d; };
 const evFmt = v => { const d = evTime(v); return d ? `${d.getFullYear() !== new Date().getFullYear() ? d.getFullYear() + '년 ' : ''}${d.getMonth() + 1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : ''; };
@@ -3037,7 +3018,7 @@ function renderTest() {
     <div class="card scale-pick" ${PUBLIC ? 'hidden' : ''}>
       <h3>실시할 검사</h3>
       ${enabled.length ? enabled.map(s => `<label><input type="checkbox" data-pick="${esc(s.id)}" ${test.selected.includes(s.id) ? 'checked' : ''}> <b>${esc(s.name)}</b> <span class="hint">${s.items.length}문항</span></label>`).join('')
-        : '<div class="msg info">사용 중인 척도가 없습니다. ‘척도·설정 관리’에서 척도를 켜 주세요.</div>'}
+        : '<div class="msg info">사용 중인 척도가 없습니다. ‘척도·행사 설정 관리’에서 척도를 켜 주세요.</div>'}
     </div>
     ${test.msg ? `<div class="msg err">${esc(test.msg)}</div>` : ''}
     <div class="bar"><span class="spacer"></span><button class="btn pri lg" id="t-start">검사 시작</button></div>
@@ -3069,7 +3050,7 @@ function renderTest() {
     };
     return;
   }
-  // 문항 화면
+
   const scales = config.scales.filter(s => s.id in test.answers);
   el.innerHTML = `
     <div class="card"><b>${esc(test.person.name || '응답자')}</b> 님 검사 중 <span class="hint">· 해당하는 답을 눌러 주세요</span></div>
@@ -3135,7 +3116,7 @@ let sendQ = PUBLIC ? (lsLoad(LSP + 'pub_sendq') || []) : [];
 function sheetPayload(snap, source, cid) {
   return { action: 'submit', cid: cid || (Date.now().toString(36) + Math.random().toString(36).slice(2, 8)), source: source || '참여자', submittedAt: snap.date,
     person: snap.person, consent: source ? !!snap.consent : true, total: snap.total, event: snap.event || null,
-    scales: snap.scales.map(s => ({ id: s.id, name: s.shortName || s.name, method: s.method, score: s.score, label: s.label, level: s.level, answers: s.answers })) };
+    scales: snap.scales.map(s => ({ id: s.id, name: s.shortName || s.name, method: s.method, score: s.score, label: s.label, level: s.level, grade: s.grade || '', alert: s.alert || [], answers: s.answers })) };
 }
 async function postResult(payload) {
   const r = await fetch(config.api, { method: 'POST', body: JSON.stringify(withG(payload)) });
@@ -3295,7 +3276,7 @@ function renderBatchResults() {
       ${list.map(x => { const i = b.results.indexOf(x), sn = x.snap; return `<tr>
         <td><input type="checkbox" data-sel="${i}" ${x.sel ? 'checked' : ''}></td><td>${x.row + 1}</td>
         <td>${esc(sn.person.name)}</td><td>${esc(sn.person.gender)}</td><td>${esc(sn.person.age)}</td><td>${esc(sn.person.region)}</td>
-        ${sc.map(s => { const r = sn.scales.find(y => y.id === s.id); return `<td>${r ? `${s.method === 'sum' ? esc(r.score) + ' ' : ''}<span class="badge b-${esc(r.level)}">${esc(s.method === 'sum' ? r.level : r.label)}</span>${r.missing ? ` <span class="hint">미응답${r.missing}</span>` : ''}` : '<span class="hint">-</span>'}</td>`; }).join('')}
+        ${sc.map(s => { const r = sn.scales.find(y => y.id === s.id); return `<td>${r ? `${s.method === 'sum' ? esc(r.score) + ' ' : ''}<span class="badge b-${esc(r.level)}">${esc(s.method === 'sum' ? (r.grade || r.level) : r.label)}${r.alert && r.alert.length ? ' ⚠' : ''}</span>${r.missing ? ` <span class="hint">미응답${r.missing}</span>` : ''}` : '<span class="hint">-</span>'}</td>`; }).join('')}
         <td>${sn.total ? `<span class="badge t-${esc(sn.total.level)}">${esc(sn.total.label)}</span>` : '-'}</td>
         <td><button class="btn sm" data-view="${i}">보기</button></td></tr>`; }).join('')}
     </table></div>
@@ -3322,7 +3303,7 @@ function exportBatch() {
   b.rows.forEach((r, i) => {
     if (b.hasHeader && i === 0) { aoa.push(pad(r).concat(extraHead)); return; }
     const sn = byRow[i]; const ext = [];
-    sc.forEach(s => { const y = sn && sn.scales.find(z => z.id === s.id); if (!y) ext.push('', ''); else if (s.method === 'sum') ext.push(y.score, y.level); else ext.push(y.label, y.level); });
+    sc.forEach(s => { const y = sn && sn.scales.find(z => z.id === s.id); if (!y) ext.push('', ''); else if (s.method === 'sum') ext.push(y.score, y.grade || y.level); else ext.push(y.label, y.level); });
     ext.push(sn && sn.total ? sn.total.label : '');
     aoa.push(pad(r).concat(ext));
   });
@@ -3335,7 +3316,7 @@ function exportBatch() {
    3) 검사 기록
    ===================================================================== */
 let recSel = new Set(), recMsg = '';
-// 다른 기기에서 '엑셀로 내려받기' 한 검사 기록 파일을 이 기기 기록에 합치기
+
 function importRecords(file) {
   const fr = new FileReader();
   fr.onload = () => {
@@ -3409,7 +3390,7 @@ function renderRecords() {
         <td><input type="checkbox" data-rsel="${esc(r.id)}" ${recSel.has(r.id) ? 'checked' : ''}></td>
         <td title="${esc(r.sentAt ? '구글시트 전송: ' + r.sentAt : '아직 구글시트로 보내지 않음')}">${r.sentAt ? '<span style="color:var(--good);font-weight:700">✓</span>' : '<span class="hint">-</span>'}</td>
         <td>${esc(sn.date)}</td><td>${esc(sn.event ? sn.event.name : '-')}</td><td>${esc(sn.person.name)}</td><td>${esc(sn.person.gender)}</td><td>${esc(sn.person.age)}</td><td>${esc(sn.person.region)}</td>
-        <td>${sn.scales.map(s => `${esc(s.shortName || s.name)} ${s.method === 'sum' ? esc(s.score) + ' ' : ''}<span class="badge b-${esc(s.level)}">${esc(s.method === 'sum' ? s.level : s.label)}</span>`).join('<br>')}</td>
+        <td>${sn.scales.map(s => `${esc(s.shortName || s.name)} ${s.method === 'sum' ? esc(s.score) + ' ' : ''}<span class="badge b-${esc(s.level)}">${esc(s.method === 'sum' ? (s.grade || s.level) : s.label)}${s.alert && s.alert.length ? ' ⚠' : ''}</span>`).join('<br>')}</td>
         <td>${sn.total ? `<span class="badge t-${esc(sn.total.level)}">${esc(sn.total.label)}</span>` : '-'}</td>
         <td><button class="btn sm" data-rview="${esc(r.id)}">보기</button></td></tr>`; }).join('')}
     </table></div>` : '<div class="msg info">아직 검사 기록이 없습니다.</div>'}
@@ -3428,19 +3409,17 @@ function renderRecords() {
   $('#r-xlsx').onclick = exportRecords;
   $('#r-send').onclick = sendRecordsToSheet;
 }
-// 같은 검사 기록이면 어느 기기에서 보내도 같은 번호가 되도록 (다른 기기에서 불러온 기록도 중복 방지)
 function recordKey(sn) {
   const t = JSON.stringify([sn.date, sn.person.name, sn.person.phone || '', sn.person.age, sn.event ? sn.event.name : '', sn.scales.map(x => [x.id, x.score, x.label, x.answers])]);
   let h1 = 5381, h2 = 52711;
   for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); h1 = (h1 * 33) ^ c; h2 = (h2 * 33) ^ c; }
   return 'rec_' + (h1 >>> 0).toString(36) + (h2 >>> 0).toString(36);
 }
-// 이 기기에 쌓인 기록을 센터 구글시트로 보냄 (같은 기록은 시트에 한 번만 들어감)
 let sending = false;
 async function sendRecordsToSheet() {
   if (sending) return;
-  if (!config.api) { alert('구글시트 주소가 없습니다. 척도·설정 관리 → 설정 파일 → ‘GitHub에 올린 설정 받아오기’ 또는 기본 설정에서 주소를 넣고 저장해 주세요.'); return; }
-  if (GUNGU && !gOf()) { alert('척도·설정 관리 → 기본 설정에서 ‘우리 군·구 이름’을 먼저 넣고 저장해 주세요.'); return; }
+  if (!config.api) { alert('구글시트 주소가 없습니다. 척도·행사 설정 관리 → 설정 파일 → ‘GitHub에 올린 설정 받아오기’ 또는 기본 설정에서 주소를 넣고 저장해 주세요.'); return; }
+  if (GUNGU && !gOf()) { alert('척도·행사 설정 관리 → 기본 설정에서 ‘우리 군·구 이름’을 먼저 넣고 저장해 주세요.'); return; }
   const picked = records.filter(r => recSel.has(r.id));
   const list = picked.length ? picked : records.filter(r => !r.sentAt);
   if (!list.length) { alert('보낼 기록이 없습니다. (모두 보낸 기록입니다)'); return; }
@@ -3469,7 +3448,7 @@ function exportRecords() {
     const sn = r.snap, row = [sn.date, sn.event ? sn.event.name : '', sn.person.name, sn.person.phone || '', sn.person.gender, sn.person.age, sn.person.region];
     ids.forEach(id => { const m = meta[id], s = sn.scales.find(x => x.id === id);
       for (let i = 0; i < m.n; i++) row.push(s ? (s.answers[i] || '') : '');
-      row.push(s ? (s.method === 'sum' ? s.score : s.label) : '', s ? s.level : ''); });
+      row.push(s ? (s.method === 'sum' ? s.score : s.label) : '', s ? (s.grade || s.level) : ''); });
     row.push(sn.total ? sn.total.label : '');
     aoa.push(row);
   });
@@ -3478,11 +3457,11 @@ function exportRecords() {
 }
 
 /* =====================================================================
-   4) 척도·설정 관리 (draft 를 고치고 '저장'으로 확정)
+   4) 척도·행사 설정 관리 (draft 를 고치고 '저장'으로 확정)
    ===================================================================== */
 function getPath(o, p) { return p.split('.').reduce((a, k) => a[k], o); }
 function setPath(o, p, v) { const ks = p.split('.'); const last = ks.pop(); ks.reduce((a, k) => a[k], o)[last] = v; }
-function markDirty() { if (!dirty) { dirty = true; const b = $('#save-bar'); if (b) b.hidden = false; } }
+function markDirty() { if (!dirty) { dirty = true; const b = $('#save-bar'); if (b) b.hidden = false; const e = $('#ev-dirty'); if (e) e.hidden = false; } }
 const lvlSelect = (path, val) => `<select data-bind="${path}">${LEVELS.map(l => `<option ${val === l ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
 const inp = (path, val, cls = '', ph = '') => `<input type="text" class="${cls}" data-bind="${path}" value="${esc(val)}" placeholder="${esc(ph)}">`;
 const num = (path, val, cls = 'sm') => `<input type="number" class="${cls}" data-bind="${path}" data-type="num" value="${esc(val)}">`;
@@ -3519,6 +3498,7 @@ function renderScaleEditor() {
   const items = s.items.map((it, i) => `
     <div class="item-ed">
       <div class="item-head">${i + 1}번 문항 <span class="hint" style="font-weight:400">엑셀 열</span> ${inp(`${P}.items.${i}.col`, it.col, 'sm', '예: L')}
+        <label class="chk hint"><input type="checkbox" data-bind="${P}.items.${i}.alert" ${it.alert ? 'checked' : ''}> 위기 문항(1점 이상이면 109 안내)</label>
         <span class="spacer"></span>${act('mvItem', '▲', { i, d: -1 })}${act('mvItem', '▼', { i, d: 1 })}${act('delItem', '삭제', { i }, 'sm danger')}</div>
       ${area(`${P}.items.${i}.text`, it.text, '문항 내용')}
       ${it.options.map((o, k) => `<div class="opt-row"><span class="hint">보기 ${k + 1}</span>
@@ -3533,8 +3513,10 @@ function renderScaleEditor() {
   if (s.method === 'sum') {
     judge = `<h4>점수 구간</h4>
       <p class="hint">총점이 ‘최소 점수’ 이상인 구간 중 가장 높은 구간이 적용됩니다. 이 척도의 점수 범위: 0 ~ ${maxScore(s)}점</p>
-      <table class="t"><tr><th style="width:90px">최소 점수</th><th style="width:90px">단계</th><th>결과지 코멘트</th><th style="width:50px"></th></tr>
-      ${s.levels.map((l, j) => `<tr><td>${num(`${P}.levels.${j}.min`, l.min)}</td><td>${lvlSelect(`${P}.levels.${j}.level`, l.level)}</td><td>${area(`${P}.levels.${j}.desc`, l.desc)}</td><td>${act('delLevel', '×', { j }, 'sm danger')}</td></tr>`).join('')}
+      <p class="hint">‘단계 이름’을 넣으면 결과지에 그 이름(예: 정상·경도·중등도·고도)으로 나오고, ‘색·총결과’는 색깔과 총결과 판정에 쓰입니다.</p>
+      <div class="bar"><select id="ncpre"><option value="">국립정신건강센터 아동·청소년 척도 기준 넣기…</option>${Object.keys(NC_PRE).map(k => `<option>${k}</option>`).join('')}</select>${act('ncPre', '구간·코멘트 넣기')}</div>
+      <table class="t"><tr><th style="width:90px">최소 점수</th><th style="width:90px">단계 이름</th><th style="width:90px">색·총결과</th><th>결과지 코멘트</th><th style="width:50px"></th></tr>
+      ${s.levels.map((l, j) => `<tr><td>${num(`${P}.levels.${j}.min`, l.min)}</td><td>${inp(`${P}.levels.${j}.grade`, l.grade || '', 'sm', '예: 경도')}</td><td>${lvlSelect(`${P}.levels.${j}.level`, l.level)}</td><td>${area(`${P}.levels.${j}.desc`, l.desc)}</td><td>${act('delLevel', '×', { j }, 'sm danger')}</td></tr>`).join('')}
       </table><div class="bar">${act('addLevel', '+ 구간 추가')}</div>`;
   } else {
     const itemOpts = sel => s.items.map((it, i) => `<option value="${i}" ${sel === i ? 'selected' : ''}>${i + 1}번: ${esc(it.text.slice(0, 22))}${it.text.length > 22 ? '…' : ''}</option>`).join('');
@@ -3619,18 +3601,24 @@ function renderRegionEditor() {
     </table><div class="bar">${act('addRegion', '+ 지역 추가', {}, '')}</div></div>`;
 }
 const eventLink = ev => GUNGU ? (GUNGU_PUB || new URL('p.html', location.href).toString()).split('?')[0] + '?g=' + encodeURIComponent(String(draft.gungu || '').trim()) + '&e=' + ev.id
-  : String(draft.publicUrl || '').split('?')[0].split('#')[0] + '?e=' + ev.id;   // 기본 주소에 ?e=… 가 붙어 있어도 떼고 만듦
+  : String(draft.publicUrl || '').split('?')[0].split('#')[0] + '?e=' + ev.id;
 function qrDataUrl(text, cell) { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createDataURL(cell || 8, 4); }
 function renderEventEditor() {
   const evs = draft.events;
-  return `<div class="card">
+  return `<div id="ev-sticky" style="position:sticky;top:0;z-index:50;background:#fffbea;border:1px solid #f0c36d;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:8px 12px;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <span id="ev-dirty" style="font-size:13px;color:#8a6d00;font-weight:700" ${dirty ? '' : 'hidden'}>● 저장 안 된 수정 있음</span>
+    ${evs.length ? `<select id="ev-jump" style="flex:1;min-width:220px" onchange="const t=document.getElementById('ev-card-'+this.value);if(t){t.scrollIntoView({behavior:'smooth',block:'start'});t.style.outline='3px solid #f39c12';setTimeout(()=>t.style.outline='',1800);}this.value=''"><option value="">행사 바로가기 — 고르면 그 행사로 이동 (${evs.length}개)</option>${evs.map((ev, j) => `<option value="${j}">${esc(ev.name || '(이름 없음)')}${{ closed: ' (종료)', before: ' (시작 전)', open: '' }[evState(ev)] || ''}</option>`).join('')}</select>` : '<span style="flex:1"></span>'}
+    ${act('savePub', '💾 저장하고 참여자 화면에 바로 반영', {}, 'pri')}
+  </div>
+  <div class="card">
     <h3>행사 (검사 묶음)</h3>
     <p class="hint">행사마다 사용할 척도·연령대·안내문·동의 문구를 따로 정하고, 행사별 QR·링크를 만듭니다. 같은 기간에 여러 행사를 해도 찍은 QR에 따라 그 행사의 검사가 나오고, 결과는 구글시트의 <b>‘응답 - 행사이름’</b> 탭에 따로 쌓입니다. 센터 PC·패드에서 검사할 때도 시작 화면에서 행사를 고를 수 있습니다.</p>
     ${GUNGU ? (draft.gungu ? '' : '<p class="msg err">기본 설정에서 ‘우리 군·구 이름’을 먼저 넣고 저장해야 QR이 만들어집니다.</p>') : `<label class="f">참여자 화면 주소 (QR·링크의 기본 주소) ${inp('publicUrl', draft.publicUrl || '', '', 'https://rubychanzo.github.io/ruby/p.html')}</label>`}
-    <p class="hint" style="margin-top:8px">⚠ 행사를 추가·수정한 뒤에는 <b>저장 → 설정 파일 → 참여자 화면에 바로 반영</b>을 해야 QR·링크에 적용됩니다.</p>
+    <p class="hint" style="margin-top:8px">⚠ 행사를 추가·수정한 뒤에는 <b>저장 → 참여자 화면에 바로 반영</b>을 해야 QR·링크에 적용됩니다.</p>
+    <div class="bar">${act('savePub', '저장하고 참여자 화면에 바로 반영', {}, 'pri')}</div>
   </div>
-  ${evs.map((ev, j) => { const link = eventLink(ev); return `<div class="card">
-    <div class="bar" style="margin-top:0"><h3 style="margin:0;flex:1">${esc(ev.name || '(이름 없음)')}${{ closed: ' <span class="badge t-위험">종료</span>', before: ' <span class="badge t-주의">시작 전</span>', open: (ev.openAt || ev.closeAt) ? ' <span class="badge t-양호">진행 중</span>' : '' }[evState(ev)]}</h3>${act('delEvent', '삭제', { j }, 'sm danger')}</div>
+  ${evs.map((ev, j) => { const link = eventLink(ev); return `<div class="card" id="ev-card-${j}" style="scroll-margin-top:70px">
+    <div class="bar" style="margin-top:0"><h3 style="margin:0;flex:1">${esc(ev.name || '(이름 없음)')}${{ closed: ' <span class="badge t-위험">종료</span>', before: ' <span class="badge t-주의">시작 전</span>', open: (ev.openAt || ev.closeAt) ? ' <span class="badge t-양호">진행 중</span>' : '' }[evState(ev)]}</h3>${act('savePub', '저장하고 바로 반영', {}, 'sm pri')} ${act('delEvent', '삭제', { j }, 'sm danger')}</div>
     <div class="row">
       <label class="f" style="flex:2">행사 이름 (시트 탭 이름으로도 쓰임) ${inp(`events.${j}.name`, ev.name)}</label>
       <label class="f">연령대 선택지 (쉼표, 비우면 기본) <input type="text" data-bind="events.${j}.ages" data-type="list" value="${esc((ev.ages || []).join(', '))}" placeholder="${esc(draft.ages.join(', '))}"></label>
@@ -3739,7 +3727,6 @@ function renderFileEditor() {
   </div>`;
 }
 
-// 입력값 → draft
 ['input', 'change'].forEach(ev => $('#tab-settings').addEventListener(ev, e => {
   const t = e.target; if (!t.dataset || !t.dataset.bind) return;
   if (ev === 'input' && (t.tagName === 'SELECT' || t.type === 'checkbox')) return;
@@ -3750,7 +3737,6 @@ function renderFileEditor() {
   setPath(draft, t.dataset.bind, v); markDirty();
   if (t.dataset.rerender) renderSettings();
 }));
-// 로고·캐릭터 그림: 작게 줄여서(긴 쪽 최대 360px, 로고는 480px) 설정에 넣음
 function shrinkImage(file, max) {
   return new Promise((ok, no) => {
     const url = URL.createObjectURL(file), img = new Image();
@@ -3783,7 +3769,6 @@ $('#tab-settings').addEventListener('change', e => {
   };
   fr.readAsText(e.target.files[0], 'utf-8');
 });
-// 버튼 동작
 $('#tab-settings').addEventListener('click', e => {
   const sub = e.target.closest('[data-sub]'); if (sub) { setSub = sub.dataset.sub; renderSettings(); return; }
   const ss = e.target.closest('[data-sel-scale]'); if (ss) { selScale = Number(ss.dataset.selScale); renderSettings(); return; }
@@ -3815,6 +3800,9 @@ $('#tab-settings').addEventListener('click', e => {
     case 'copyOpts': if (!s.items.length || !confirm('1번 문항의 보기와 점수를 나머지 모든 문항에 덮어쓸까요?')) return; s.items.forEach((it, i) => { if (i) it.options = clone(s.items[0].options); }); break;
     case 'fillCols': { const st = colToIdx($('#startcol').value); if (st < 0) { alert('시작 열을 L처럼 영문으로 입력하세요.'); return; } s.items.forEach((it, i) => it.col = idxToCol(st + i)); break; }
     case 'addLevel': s.levels.push({ min: maxScore(s), level: '위험', desc: '' }); break;
+    case 'ncPre': { const p = NC_PRE[$('#ncpre').value]; if (!p) return; const T = NC_TXT[p[4]];
+      s.levels = NC_G.map((g, j) => ({ min: p[j], grade: g[0], level: g[1], desc: T[j] }));
+      if (p[4] === 'd' && s.items[6]) s.items[6].alert = true; break; }
     case 'delLevel': s.levels.splice(I('j'), 1); break;
     case 'addRule': s.rules.push({ match: 'any', conds: [{ item: 0, answers: [] }], label: '', level: '주의', desc: '' }); break;
     case 'delRule': s.rules.splice(I('j'), 1); break;
@@ -3883,6 +3871,10 @@ $('#tab-settings').addEventListener('click', e => {
       if (!c.api) { if (!confirm('구글시트 웹 앱 주소(기본 설정)가 비어 있습니다. 이대로 내보내면 참여자 화면에서 결과가 센터로 전송되지 않습니다. 계속할까요?')) return; }
       download('selfcheck-config.json', new Blob([JSON.stringify(c, null, 2)], { type: 'application/json' })); return;
     }
+    case 'savePub': if (dirty) { const ids = draft.scales.map(x => x.id); if (new Set(ids).size !== ids.length) { alert('척도 ID가 겹칩니다.'); return; }
+      config = clone(draft); if (!lsSave(LS_CFG, config)) { alert('이 브라우저에 저장하지 못했습니다.'); return; }
+      if (pulledBase !== null) { setPubBase(pulledBase.ver, pulledBase.cfg); pulledBase = null; }
+      dirty = false; newTest(); renderSettings(); }
     case 'publishCfg': {
       if (dirty) { alert('저장하지 않은 변경사항이 있습니다. 먼저 ‘저장’을 눌러 주세요.'); return; }
       if (!config.api) { alert('기본 설정에 ‘구글시트 웹 앱 주소’를 먼저 넣고 저장해 주세요.'); return; }
@@ -3901,7 +3893,7 @@ $('#tab-settings').addEventListener('click', e => {
         if (!r.conflict) return done(r, config);
         const who = r.by && r.by !== '-' ? r.by : '다른 직원';
         const baseCfg = lsLoad(LS_PUBBASE_CFG);
-        if (!baseCfg || !r.config) {   // 비교할 기준이 없음 (이 기기에서 아직 받아오기를 한 적 없음)
+        if (!baseCfg || !r.config) {
           if (confirm(`⚠ ${who}이(가) ${r.updatedAt}에 참여자 화면 설정을 먼저 반영했습니다.\n이 기기는 아직 ‘받아오기’를 한 적이 없어 자동으로 합칠 수 없습니다.\n\n[취소] 반영하지 않기 (권장: ‘받아오기’ 후 다시 고쳐서 반영)\n[확인] 이 기기의 설정으로 덮어쓰기`))
             return post(config, r.updatedAt, true).then(x => done(x, config));
           return;
@@ -3931,7 +3923,7 @@ $('#tab-settings').addEventListener('click', e => {
       if (config.api && u.split('?')[0] === String(config.api).split('?')[0]) { alert('이 주소는 참여자용(결과 받기) 주소입니다. 관리용으로 따로 배포한 주소를 넣어 주세요.'); return; }
       lsSave(LS_ADMIN, u); renderSettings(); alert('저장했습니다. 이제 위쪽 ‘결과 관리 ↗’를 누르면 바로 열립니다.'); return;
     }
-    case 'checkG': {   // 군·구 이름 + 비밀번호가 맞아야 이 기기를 그 군·구로 연결
+    case 'checkG': {
       const gg = ($('#g-name').value || '').trim(), key = $('#g-key').value || '', api = draft.api || config.api;
       if (!gg || !key) { alert('군·구 이름과 비밀번호를 모두 넣어 주세요.'); return; }
       if (!api) { alert('저장소 주소를 아직 받지 못했습니다. 인터넷에 연결한 뒤 프로그램을 다시 열어 주세요.'); return; }
@@ -3940,7 +3932,7 @@ $('#tab-settings').addEventListener('click', e => {
         if (!r.valid) { alert('비밀번호가 맞지 않습니다. 센터에서 받은 비밀번호를 다시 확인해 주세요.'); return; }
         const was = config.gungu;
         config.gungu = r.name; draft.gungu = r.name; lsSave(LS_CFG, config); lsSave(LSP + 'gkey', key);
-        if (was && was !== r.name) setPubBase('', null);   // 다른 군·구로 바꾸면 이전 군·구 기준 정보는 버림
+        if (was && was !== r.name) setPubBase('', null);
         renderSettings();
         alert(`✓ ${r.name}(으)로 연결했습니다.\n이제 이 기기의 결과와 QR은 ${r.name} 결과 파일로 들어갑니다.\n‘참여자 화면 설정 받아오기’로 ${r.name}의 척도·행사를 가져올 수 있습니다.`);
       }).catch(() => alert('연결하지 못했습니다. 인터넷 연결을 확인해 주세요.'));
@@ -3970,7 +3962,6 @@ $('#tab-settings').addEventListener('click', e => {
   }
   markDirty(); renderSettings();
 });
-// 문항 이동/삭제 시 규칙의 문항 번호 보정
 function fixRuleItems(s, from, to) {
   s.rules.forEach(r => {
     if (to === null) { r.conds = r.conds.filter(c => c.item !== from); r.conds.forEach(c => { if (c.item > from) c.item--; }); }
@@ -3980,20 +3971,18 @@ function fixRuleItems(s, from, to) {
 window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
 if (PUBLIC) {
-  // 참여자 화면: 센터가 올린 설정을 받아 검사 화면만 보여줌 (이 폰에는 결과를 남기지 않음)
   document.body.classList.add('public');
   $('.app-head h1').textContent = '📋 마음건강 자가검진';
   $('#ov-close').textContent = '처음으로';
   $('#ov-print').textContent = '🖨 결과 저장(PDF)';
   $('#tab-test').innerHTML = '<div class="card">검사를 준비하는 중입니다…</div>';
-  // 파일로 연 참여자용 HTML은 안에 넣어 둔 구글시트 주소를 쓰고, GitHub 주소로 열면 selfcheck-config.json 을 읽음
   (window.PUBLIC_API ? Promise.resolve(Object.assign(clone(DEFAULT_CONFIG), { api: window.PUBLIC_API }))
     : fetch('selfcheck-config.json', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(); return r.json(); }))
     .then(async c => {
       config = migrate(c);
       if (!config.api) throw new Error();
       if (GUNGU && !PUBLIC_G) { $('#tab-test').innerHTML = '<div class="card msg err">어느 군·구의 검사인지 알 수 없는 링크입니다. QR을 다시 확인하시거나 검사를 안내한 기관에 문의해 주세요.</div>'; return; }
-      try {   // 직원이 ‘참여자 화면에 바로 반영’한 최신 설정이 있으면 그것을 사용
+      try {
         const r = await (await fetch(cfgUrl(config.api), { cache: 'no-store' })).json();
         if (GUNGU && !r.ok) { $('#tab-test').innerHTML = `<div class="card msg err">${esc(r.error || '검사 정보를 찾지 못했습니다.')} 검사를 안내한 기관에 문의해 주세요.</div>`; return; }
         if (r.ok && r.config && r.config.scales) { const api = config.api; config = migrate(r.config); config.api = api; }
@@ -4010,7 +3999,7 @@ if (PUBLIC) {
     .catch(() => { $('#tab-test').innerHTML = '<div class="card msg err">검사를 준비하지 못했습니다. 잠시 후 다시 열어 주세요. 계속 안 되면 센터로 문의해 주세요.</div>'; });
   window.addEventListener('online', () => flushSendQ());
 } else {
-  if (GUNGU) {   // 센터가 GitHub에 올린 selfcheck-config.json 에서 군·구 저장소 주소를 받아 둠 (주소가 바뀌어도 자동 반영)
+  if (GUNGU) {
     fetch('selfcheck-config.json', { cache: 'no-store' }).then(r => r.json()).then(j => {
       if (j.publicUrl) GUNGU_PUB = j.publicUrl;
       if (j.api && j.api !== config.api) { config.api = j.api; lsSave(LS_CFG, config); if (!dirty) draft = clone(config); else draft.api = j.api; }
@@ -4024,5 +4013,5 @@ if (PUBLIC) {
   renderTest();
 }
 </script>
-</body>
+                                                                                                                                                                                                                                                                                                                                              </body>
 </html>
