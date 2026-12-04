@@ -2696,6 +2696,7 @@ function evalScale(scale, ans) {
 function evalTotal(cfg, resById) {
   const vals = Object.values(resById).filter(Boolean);
   if (!vals.length) return null;
+  if (vals.some(x => x.alert && x.alert.length)) { const h = cfg.totalRules.find(r => r.level === '위험'); return { label: h ? h.label : '고위험', level: '위험', desc: h ? h.desc : '' }; }
   for (const r of cfg.totalRules) {
     const tests = (r.conds || []).map(c => {
       if (c.scale === '*') return vals.some(x => (c.levels || []).includes(x.level));
@@ -3498,7 +3499,7 @@ function renderScaleEditor() {
   const items = s.items.map((it, i) => `
     <div class="item-ed">
       <div class="item-head">${i + 1}번 문항 <span class="hint" style="font-weight:400">엑셀 열</span> ${inp(`${P}.items.${i}.col`, it.col, 'sm', '예: L')}
-        <label class="chk hint"><input type="checkbox" data-bind="${P}.items.${i}.alert" ${it.alert ? 'checked' : ''}> 위기 문항(1점 이상이면 109 안내)</label>
+        <label class="chk hint"><input type="checkbox" data-bind="${P}.items.${i}.alert" ${it.alert ? 'checked' : ''}> 위기 문항(1점 이상이면 총결과 고위험·109 안내)</label>
         <span class="spacer"></span>${act('mvItem', '▲', { i, d: -1 })}${act('mvItem', '▼', { i, d: 1 })}${act('delItem', '삭제', { i }, 'sm danger')}</div>
       ${area(`${P}.items.${i}.text`, it.text, '문항 내용')}
       ${it.options.map((o, k) => `<div class="opt-row"><span class="hint">보기 ${k + 1}</span>
@@ -4013,5 +4014,5 @@ if (PUBLIC) {
   renderTest();
 }
 </script>
-                                                                                                                                                                                                                                                                                                                                              </body>
+                                                                                                                     </body>
 </html>
